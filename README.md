@@ -77,3 +77,7 @@ rồi vào `http://localhost:5173`.
 - Font Be Vietnam Pro và JetBrains Mono (SIL Open Font License), từ Google Fonts
 
 Hình minh họa ô tô, đồng hồ và logo được vẽ riêng cho đề tài.
+
+## Cập nhật website
+
+Mỗi lần đẩy lên nhánh `main`, GitHub Pages tự triển khai lại sau khoảng 1 phút. Khi sửa CSS hoặc JS, tăng số `?v=` trong `index.html` và `app.html` để trình duyệt của người xem tải bản mới thay vì bản đã lưu tạm.
