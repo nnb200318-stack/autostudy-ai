@@ -52,7 +52,7 @@ window.AUTOSTUDY_CONFIG = {
       { name: "Nguyễn Thiện Nhân", id: "26030030" }
     ],
     major: "Công nghệ kỹ thuật ô tô",
-    className: "",
+    className: "DH26CO",
     advisor: "Nguyễn Thị Hà"
   }
 };
