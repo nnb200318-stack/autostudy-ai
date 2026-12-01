@@ -660,7 +660,7 @@
 
   function openTutorDialog() {
     var prompt = buildPrompt();
-    var url = AS.gptUrl();
+    var url = window.AUTOSTUDY_TUTOR.gptUrl();
     var dlg = document.createElement("dialog");
     dlg.className = "dialog dialog--wide";
     dlg.setAttribute("aria-labelledby", "tp-title");
@@ -669,12 +669,11 @@
       "<p>Prompt dưới đây được tạo từ nhiệm vụ và giờ rảnh bạn đã nhập. Bạn có thể sửa trước khi sao chép. Gia sư AI chạy trên ChatGPT; website không gửi dữ liệu của bạn đi đâu cả.</p>" +
       '<label for="tp-text" class="sr-only">Nội dung prompt</label>' +
       '<textarea id="tp-text" class="prompt-box" rows="14"></textarea>' +
-      (url ? "" : '<p class="notice notice--warn"><i data-lucide="wrench"></i><span>Chưa cấu hình đường dẫn Custom GPT (<code>gptUrl</code> trong <code>js/config.js</code>). Trong lúc chờ, bạn có thể dán prompt vào ChatGPT thường.</span></p>') +
+      '<p class="notice notice--info"><i data-lucide="info"></i><span>' + (url ? "Bấm “Mở Gia sư AI” để mở Custom GPT trong tab mới; nội dung trên được sao chép sẵn để bạn dán vào." : "Bấm “Mở Gia sư AI” để mở ChatGPT trong tab mới với sẵn bộ hướng dẫn gia sư và nội dung trên. Nếu nội dung quá dài, nó được sao chép để bạn dán vào.") + "</span></p>" +
       '<div class="dialog-actions">' +
       '<button class="btn btn--secondary" type="button" data-close>Đóng</button>' +
       '<button class="btn btn--secondary" type="button" data-copy><i data-lucide="copy"></i>Sao chép prompt</button>' +
-      (url ? '<a class="btn btn--accent" data-open href="' + AS.esc(url) + '" target="_blank" rel="noopener"><i data-lucide="bot"></i>Sao chép và mở Gia sư AI</a>'
-        : '<a class="btn btn--primary" data-open href="https://chatgpt.com/" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Sao chép và mở ChatGPT</a>') +
+      '<a class="btn btn--accent" data-open><i data-lucide="bot"></i>Mở Gia sư AI<span class="sr-only"> (tab mới)</span></a>' +
       "</div>";
     document.body.appendChild(dlg);
     dlg.querySelector("#tp-text").value = prompt;
@@ -684,7 +683,7 @@
         function () { AS.toast("Trình duyệt chặn sao chép. Hãy chọn nội dung và nhấn Ctrl+C.", "error"); });
     }
     dlg.querySelector("[data-copy]").addEventListener("click", copy);
-    dlg.querySelector("[data-open]").addEventListener("click", function () { copy(); });
+    window.AUTOSTUDY_TUTOR.bind(dlg.querySelector("[data-open]"), function () { return dlg.querySelector("#tp-text").value; }, AS.toast);
     dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("close", function () { dlg.remove(); $("#pl-ai").focus(); });
     dlg.showModal();

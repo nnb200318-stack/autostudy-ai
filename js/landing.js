@@ -142,28 +142,19 @@
     });
   }
 
-  // GPT links: only a real published URL opens ChatGPT; otherwise explain
+  // Every "Gia sư AI" button opens ChatGPT in a new tab: the published Custom GPT if configured,
+  // otherwise ChatGPT with the tutor instructions pre-filled (see js/tutor.js).
+  var TUTOR = window.AUTOSTUDY_TUTOR;
   var gptReady = isRealUrl(CFG.gptUrl);
   $all("[data-gpt-link]").forEach(function (a) {
-    if (gptReady) {
-      a.href = CFG.gptUrl.trim();
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.setAttribute("aria-label", "Trò chuyện với Gia sư AI (mở ChatGPT trong tab mới)");
-    } else if (a.hasAttribute("data-gpt-primary")) {
-      a.setAttribute("aria-disabled", "true");
-      a.setAttribute("aria-describedby", "gpt-config-note");
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        toast("Gia sư AI chưa có đường dẫn. Xem hướng dẫn cấu hình bên dưới nút.");
-        $("#gpt-config-note").focus();
-      });
-    }
-    // non-primary GPT buttons fall back to scrolling to the tutor section (#gia-su-ai)
+    TUTOR.bind(a, null, toast);
+    a.setAttribute("aria-label", "Trò chuyện với Gia sư AI (mở ChatGPT trong tab mới)");
   });
   var note = $("#gpt-config-note");
-  note.hidden = gptReady;
-  note.setAttribute("tabindex", "-1");
+  if (!gptReady) {
+    note.hidden = false;
+    note.querySelector("span").innerHTML = "Nút này mở <strong>ChatGPT</strong> trong tab mới, kèm sẵn bộ hướng dẫn gia sư: ChatGPT sẽ chào bạn và giới thiệu cách dùng. Bạn cần đăng nhập ChatGPT bằng tài khoản của mình. Khi Custom GPT “AutoStudy AI – Gia sư học tập thông minh” được xuất bản, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code> để nút mở thẳng GPT đó.";
+  } else note.hidden = true;
 
   // student info
   var student = CFG.student || {};
@@ -193,14 +184,16 @@
     }, function () { toast("Trình duyệt chặn sao chép. Hãy thử lại hoặc dùng trình duyệt khác."); });
   });
 
+  // each suggested question opens the tutor with that question already asked
   $all("#starters .chip").forEach(function (chip) {
+    var text = chip.textContent.trim();
+    chip.setAttribute("aria-label", "Hỏi Gia sư AI: " + text + " (mở ChatGPT trong tab mới)");
     chip.addEventListener("click", function () {
-      var text = chip.textContent.trim();
-      copyText(text).then(function () {
-        $all("#starters .chip").forEach(function (c) { c.classList.remove("copied"); });
-        chip.classList.add("copied");
-        toast("Đã sao chép: “" + text + "”");
-      }, function () { toast("Trình duyệt chặn sao chép. Hãy thử lại."); });
+      var l = TUTOR.link(text);
+      window.open(l.url, "_blank", "noopener");
+      if (!l.fits) {
+        TUTOR.copy(l.prompt).then(function () { toast("Đã mở Gia sư AI và sao chép câu hỏi. Dán (Ctrl+V) vào khung chat."); });
+      }
     });
   });
 

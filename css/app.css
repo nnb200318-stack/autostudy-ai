@@ -417,3 +417,26 @@ a.icon-btn { text-decoration: none; color: var(--text); }
 .pm-guide ol { list-style: decimal; padding-left: var(--s-5); display: grid; gap: var(--s-2); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); }
 .pm-guide b { color: var(--text); }
 .pm-guide .hint { margin-top: var(--s-3); }
+
+/* ---------- Gia sư AI ---------- */
+.sb-ext { margin-left: auto; display: inline-flex; color: var(--text-muted); }
+.sb-ext .lucide { width: 14px; height: 14px; }
+.tp-main { display: grid; gap: var(--s-4); justify-items: start; }
+.tp-id { display: flex; gap: var(--s-4); align-items: center; }
+.tp-id h2 { font-size: var(--fs-lg); line-height: var(--lh-lg); }
+.tp-id p { color: var(--text-muted); font-size: var(--fs-sm); margin-top: 2px; }
+.tp-go { min-height: 52px; font-size: var(--fs-md); }
+.tp-chips { margin-top: 0; }
+a.chip { text-decoration: none; color: var(--text); }
+
+/* ---------- Góp ý ---------- */
+.fb-frame-wrap { position: relative; padding: 0; overflow: hidden; }
+.fb-frame { display: block; width: 100%; height: 2400px; border: 0; background: #fff; }
+.fb-loading { position: absolute; top: var(--s-5); left: 0; right: 0; text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
+.fb-note { padding: var(--s-3) var(--s-5) var(--s-4); }
+.fb-sub { font-size: var(--fs-md); margin-bottom: var(--s-3); }
+.fb-qs { display: grid; gap: var(--s-2); list-style: decimal; padding-left: var(--s-5); margin-bottom: var(--s-4); }
+.fb-qs li { font-size: var(--fs-sm); }
+.fb-qs small { margin-left: var(--s-2); color: var(--text-muted); }
+.fb-guide ol { list-style: decimal; padding-left: var(--s-5); margin-top: var(--s-2); display: grid; gap: var(--s-2); color: var(--text-muted); }
+.fb-guide b { color: var(--text); }

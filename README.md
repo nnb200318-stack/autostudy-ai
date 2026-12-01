@@ -19,9 +19,11 @@ Website hỗ trợ sinh viên năm nhất lập kế hoạch và tự học hi�
 | Socratic | Hoạt động | 10 chuỗi câu hỏi gợi mở |
 | Kiểm tra kiến thức | Hoạt động | 35 câu luyện tập, không phải đề thi chính thức |
 | Tiến độ học tập | Hoạt động | Bảng 11 cột, 6 biểu đồ, kết nối Google Sheets |
-| Kiến thức môn học, Gia sư AI, Kho tài liệu, Công cụ nghiên cứu, Góp ý, Giới thiệu đề tài | Đang xây dựng | Hiện trang “Đang xây dựng” |
+| Gia sư AI | Hoạt động | Mở ChatGPT trong tab mới, kèm sẵn bộ hướng dẫn gia sư |
+| Góp ý | Chờ đường dẫn Google Forms | Nhúng biểu mẫu thật; tạo bằng `tools/tao-form-gop-y.gs` |
+| Kiến thức môn học, Kho tài liệu, Công cụ nghiên cứu, Giới thiệu đề tài | Đang xây dựng | Hiện trang “Đang xây dựng” |
 
-Gia sư AI chạy trên ChatGPT (Custom GPT). Website chỉ mở liên kết và tạo sẵn prompt; không giả lập câu trả lời của AI và không chứa API Key.
+Gia sư AI chạy trên ChatGPT. ChatGPT không cho nhúng vào trang web khác, nên các nút Gia sư AI mở ChatGPT trong tab mới với bộ hướng dẫn gia sư điền sẵn qua đường dẫn (`https://chatgpt.com/?q=…`, xem [`js/tutor.js`](js/tutor.js)). Khi Custom GPT được xuất bản, điền `gptUrl` để mở thẳng GPT đó. Website không giả lập câu trả lời của AI và không chứa API Key.
 
 ## Dữ liệu
 
@@ -51,6 +53,7 @@ css/                tokens.css (màu, chữ), style.css, app.css và CSS từng 
 js/                 config.js, store.js (dữ liệu), app.js (điều hướng) và JS từng trang
 data/               flashcards.js, questions.js, socratic.js
 templates/          mau-tien-do-hoc-tap.csv
+tools/              tao-form-gop-y.gs (Apps Script tạo biểu mẫu góp ý + bảng câu trả lời)
 assets/icons/       logo.svg
 DESIGN.md           Hệ thống thiết kế: màu, chữ, khoảng cách, thành phần
 ```

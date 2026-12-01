@@ -8,7 +8,7 @@
     { id: "tong-quan", label: "Tổng quan", icon: "layout-dashboard" },
     { id: "kien-thuc", label: "Kiến thức môn học", icon: "book-open" },
     { id: "ke-hoach", label: "Kế hoạch học tập", icon: "calendar-days" },
-    { id: "gia-su-ai", label: "Gia sư AI", icon: "bot", landing: "index.html#gia-su-ai" },
+    { id: "gia-su-ai", label: "Gia sư AI", icon: "bot", external: true },
     { id: "pomodoro", label: "Pomodoro", icon: "timer" },
     { id: "active-recall", label: "Active Recall", icon: "layers" },
     { id: "spaced-repetition", label: "Spaced Repetition", icon: "repeat" },
@@ -41,12 +41,22 @@
   /* ---------- nav ---------- */
   var nav = document.getElementById("sb-nav");
   nav.innerHTML = ROUTES.map(function (r, i) {
+    if (r.external) {
+      // opens ChatGPT straight away in a new tab, with the tutor instructions pre-filled
+      return '<li><a data-tutor title="' + AS.esc(r.label) + ' (mở ChatGPT trong tab mới)" aria-label="' + AS.esc(r.label) + ', mở ChatGPT trong tab mới">' +
+        '<i data-lucide="' + r.icon + '"></i><span class="sb-label">' + AS.esc(r.label) + '</span>' +
+        '<span class="sb-ext sb-label" aria-hidden="true"><i data-lucide="external-link"></i></span></a></li>';
+    }
     var ready = !!AS.modules[r.id];
     return '<li><a href="#' + r.id + '" data-route="' + r.id + '" title="' + AS.esc(r.label) + '">' +
       '<i data-lucide="' + r.icon + '"></i><span class="sb-label">' + AS.esc(r.label) + "</span>" +
       (ready ? "" : '<span class="sb-soon sb-label" aria-label="đang xây dựng">Sắp có</span>') +
       "</a></li>";
   }).join("");
+
+  Array.prototype.forEach.call(nav.querySelectorAll("[data-tutor]"), function (a) {
+    window.AUTOSTUDY_TUTOR.bind(a, null, AS.toast);
+  });
 
   /* ---------- sidebar (mobile drawer + desktop collapse) ---------- */
   var sidebar = document.getElementById("sidebar");

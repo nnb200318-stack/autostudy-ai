@@ -388,7 +388,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Chức năng trọng tâm</p>
         <h2 id="tutor-title">Gia sư AI chạy trên ChatGPT, không phải chatbot giả lập</h2>
-        <p>Nút trò chuyện mở Custom GPT trong tab mới trên ChatGPT. Website không giả lập câu trả lời của AI và không chứa API Key.</p>
+        <p>ChatGPT không cho nhúng vào trang web khác, nên Gia sư AI mở trong tab mới, kèm sẵn bộ hướng dẫn. Website không giả lập câu trả lời của AI và không chứa API Key.</p>
       </div>
       <div class="tutor">
         <div class="tutor-card reveal">
@@ -422,26 +422,26 @@
             <a class="btn btn--accent" data-gpt-link data-gpt-primary href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a>
             <button class="btn btn--secondary" type="button" id="copy-plan-prompt"><i data-lucide="copy"></i>Sao chép prompt lập kế hoạch</button>
           </div>
-          <p class="config-note" id="gpt-config-note" hidden><i data-lucide="wrench"></i><span>Gia sư AI chưa có đường dẫn. Sau khi xuất bản Custom GPT, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code>. Trong lúc chờ, bạn có thể sao chép prompt rồi dán vào <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>.</span></p>
+          <p class="config-note config-note--info" id="gpt-config-note" hidden><i data-lucide="info"></i><span>Gia sư AI chưa có đường dẫn. Sau khi xuất bản Custom GPT, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code>. Trong lúc chờ, bạn có thể sao chép prompt rồi dán vào <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>.</span></p>
         </div>
 
         <div class="starters reveal">
           <h3>Câu hỏi gợi ý</h3>
-          <p>Bấm để sao chép, rồi dán vào Gia sư AI. Đây cũng là 8 Conversation Starters của GPT.</p>
+          <p>Bấm một câu để mở Gia sư AI với câu hỏi đó. Đây cũng là 8 Conversation Starters của GPT.</p>
           <div class="chips" id="starters">
-            <button class="chip" type="button">Hãy lập kế hoạch học tập cho tôi trong tuần này.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Hướng dẫn tôi quản lý thời gian học tập hiệu quả.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Giúp tôi ôn tập môn Công nghệ số.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Tạo câu hỏi Active Recall cho tôi.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Hãy xây dựng lịch ôn tập trước kỳ thi.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Giải thích kiến thức kỹ thuật ô tô dành cho sinh viên năm nhất.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Đánh giá và điều chỉnh tiến độ học tập của tôi.<i data-lucide="copy"></i></button>
-            <button class="chip" type="button">Hãy hướng dẫn tôi học bằng phương pháp Socratic.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Hãy lập kế hoạch học tập cho tôi trong tuần này.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Hướng dẫn tôi quản lý thời gian học tập hiệu quả.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Giúp tôi ôn tập môn Công nghệ số.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Tạo câu hỏi Active Recall cho tôi.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Hãy xây dựng lịch ôn tập trước kỳ thi.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Giải thích kiến thức kỹ thuật ô tô dành cho sinh viên năm nhất.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Đánh giá và điều chỉnh tiến độ học tập của tôi.<i data-lucide="external-link"></i></button>
+            <button class="chip" type="button">Hãy hướng dẫn tôi học bằng phương pháp Socratic.<i data-lucide="external-link"></i></button>
           </div>
           <ol class="howto">
-            <li><span><b>Sao chép</b> một câu gợi ý hoặc prompt lập kế hoạch.</span></li>
-            <li><span><b>Mở Gia sư AI</b> (cần tài khoản ChatGPT của riêng bạn).</span></li>
-            <li><span><b>Dán và bổ sung</b> thời khóa biểu, hạn nộp thật. Gia sư chỉ đánh giá dựa trên những gì bạn cung cấp.</span></li>
+            <li><span><b>Bấm “Trò chuyện với Gia sư AI”</b> hoặc một câu gợi ý. ChatGPT mở trong tab mới, kèm sẵn bộ hướng dẫn gia sư.</span></li>
+            <li><span><b>Đăng nhập ChatGPT</b> bằng tài khoản của bạn nếu được hỏi.</span></li>
+            <li><span><b>Trả lời gia sư</b> bằng thời khóa biểu, hạn nộp thật. Gia sư chỉ đánh giá dựa trên những gì bạn cung cấp.</span></li>
           </ol>
         </div>
       </div>
@@ -590,6 +590,7 @@
 
 <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
 <script src="js/config.js"></script>
+<script src="js/tutor.js"></script>
 <script src="js/landing.js"></script>
 </body>
 </html>

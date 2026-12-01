@@ -261,11 +261,8 @@
   }
 
   function tutorButtons(kind) {
-    var url = AS.gptUrl();
-    return '<button class="btn btn--secondary" type="button" data-copy-prompt><i data-lucide="copy"></i>Sao chép prompt</button>' +
-      '<a class="btn btn--accent" data-open-tutor href="' + AS.esc(url || "https://chatgpt.com/") + '" target="_blank" rel="noopener">' +
-      '<i data-lucide="bot"></i>' + (url ? "Sao chép và mở Gia sư AI" : "Sao chép và mở ChatGPT") + '<span class="sr-only"> (tab mới)</span></a>' +
-      (url ? "" : '<p class="hint soc-cfg">Chưa cấu hình đường dẫn Custom GPT (<code>gptUrl</code> trong <code>js/config.js</code>), nên nút mở ChatGPT thường.</p>');
+    return '<a class="btn btn--accent" data-open-tutor><i data-lucide="bot"></i>Hỏi tiếp với Gia sư AI<span class="sr-only"> (mở ChatGPT trong tab mới)</span></a>' +
+      '<button class="btn btn--secondary" type="button" data-copy-prompt><i data-lucide="copy"></i>Sao chép prompt</button>';
   }
   function bindTutor(box, build) {
     function copy() {
@@ -275,7 +272,8 @@
       return true;
     }
     box.querySelector("[data-copy-prompt]").addEventListener("click", copy);
-    box.querySelector("[data-open-tutor]").addEventListener("click", function (e) { if (!copy()) e.preventDefault(); });
+    // opens ChatGPT with the Socratic prompt already sent; returning null cancels (invalid input)
+    window.AUTOSTUDY_TUTOR.bind(box.querySelector("[data-open-tutor]"), function () { return build() || null; }, AS.toast);
   }
 
   /* =====================================================================

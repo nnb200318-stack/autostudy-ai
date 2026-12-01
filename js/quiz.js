@@ -233,7 +233,7 @@
       '<button class="btn btn--secondary" type="button" id="qz-retry"><i data-lucide="repeat"></i>Làm lại bài này</button>' +
       '<button class="btn btn--secondary" type="button" id="qz-new"><i data-lucide="plus"></i>Bài mới</button>' +
       (wrong.length ? '<button class="btn btn--secondary" type="button" id="qz-cards"><i data-lucide="layers"></i>Tạo flashcard từ câu sai</button>' +
-        '<button class="btn btn--secondary" type="button" id="qz-tutor"><i data-lucide="bot"></i>Sao chép prompt hỏi Gia sư AI</button>' : "") +
+        '<a class="btn btn--secondary" id="qz-tutor"><i data-lucide="bot"></i>Hỏi Gia sư AI về câu sai<span class="sr-only"> (mở ChatGPT trong tab mới)</span></a>' : "") +
       "</div></section>" +
 
       '<section class="panel" aria-labelledby="qz-rev-h"><div class="panel-head"><h2 id="qz-rev-h">Xem lại bài làm</h2>' +
@@ -248,7 +248,7 @@
     $("#qz-retry").addEventListener("click", function () { startTest(shuffle(r.ids), r.topic, r.mode); });
     $("#qz-new").addEventListener("click", function () { paintSetup(); $("#qz-setup-h").setAttribute("tabindex", "-1"); $("#qz-setup-h").focus(); });
     if ($("#qz-cards")) $("#qz-cards").addEventListener("click", function (e) { cardsFromWrong(wrong); e.currentTarget.disabled = true; });
-    if ($("#qz-tutor")) $("#qz-tutor").addEventListener("click", function () { tutorPrompt(r, wrong); });
+    if ($("#qz-tutor")) window.AUTOSTUDY_TUTOR.bind($("#qz-tutor"), function () { return tutorPrompt(r, wrong); }, AS.toast);
     AS.refreshIcons();
   }
 
@@ -296,9 +296,7 @@
       "- Với từng câu, trước tiên hỏi tôi vì sao tôi chọn như vậy, rồi dùng câu hỏi gợi mở để tôi tự nhận ra chỗ hiểu nhầm.",
       "- Sau đó giải thích ngắn gọn bằng ví dụ gần với ngành Công nghệ kỹ thuật ô tô.",
       "- Cuối cùng tạo 3 câu hỏi Active Recall để tôi tự kiểm tra lại. Không bịa nguồn tham khảo.");
-    AS.copyText(lines.join("\n")).then(function () {
-      AS.toast("Đã sao chép prompt. Dán vào Gia sư AI" + (AS.gptUrl() ? "." : " (hoặc ChatGPT, vì chưa cấu hình đường dẫn GPT)."), "ok");
-    }, function () { AS.toast("Trình duyệt chặn sao chép.", "error"); });
+    return lines.join("\n");
   }
 
   /* =====================================================================

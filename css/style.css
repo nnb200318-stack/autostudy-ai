@@ -466,3 +466,5 @@ button { font: inherit; color: inherit; }
 @media print {
   .site-header, .hero::before, .toast { display: none; }
 }
+.config-note--info { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+.config-note--info .lucide { color: var(--link); }

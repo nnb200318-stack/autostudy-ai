@@ -96,8 +96,7 @@
       '<p class="dash-slogan">Khởi động tri thức – Tăng tốc học tập – Làm chủ tương lai</p>' +
       '<div class="btn-row">' +
       '<a class="btn btn--primary" href="#ke-hoach"><i data-lucide="play"></i>Bắt đầu học tập</a>' +
-      (gpt ? '<a class="btn btn--accent" href="' + AS.esc(gpt) + '" target="_blank" rel="noopener"><i data-lucide="bot"></i>Trò chuyện với Gia sư AI</a>'
-        : '<a class="btn btn--secondary btn--on-dark" href="index.html#gia-su-ai"><i data-lucide="bot"></i>Gia sư AI (chưa cấu hình)</a>') +
+      '<a class="btn btn--accent" id="dash-tutor"><i data-lucide="bot"></i>Trò chuyện với Gia sư AI<span class="sr-only"> (mở ChatGPT trong tab mới)</span></a>' +
       "</div></div>" +
       '<div class="dash-gauge" role="img" aria-label="Tiến độ tuần: ' + s.weekDone + " trên " + s.weekTotal + ' nhiệm vụ có hạn trong tuần đã xong">' +
       gaugeSVG(weekRatio, Math.round(weekRatio * 100), "% TUẦN NÀY") +
@@ -170,6 +169,7 @@
       "</div>";
 
     el.root = container;
+    window.AUTOSTUDY_TUTOR.bind($("#dash-tutor"), null, AS.toast);
     $("#dash-table-btn").addEventListener("click", function (e) {
       var t = $("#dash-table"), open = t.hidden;
       t.hidden = !open; e.target.setAttribute("aria-expanded", String(open));
