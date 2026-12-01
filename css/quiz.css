@@ -1,0 +1,59 @@
+/* AutoStudy AI — Kiểm tra kiến thức styles. Tokens only (see DESIGN.md). */
+.qz-page > .notice { margin: 0; }
+
+.qz-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s-2); }
+.qz-topic { position: relative; cursor: pointer; }
+.qz-topic input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.qz-topic-box { display: grid; gap: 2px; height: 100%; padding: var(--s-3) var(--s-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.qz-topic-box b { font-size: var(--fs-sm); font-weight: 600; }
+.qz-topic-box small { font-size: var(--fs-xs); color: var(--text-muted); }
+.qz-topic:hover .qz-topic-box { border-color: var(--primary); }
+.qz-topic input:checked + .qz-topic-box { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+.qz-topic input:focus-visible + .qz-topic-box { outline: 3px solid var(--primary); outline-offset: 2px; }
+#qz-setup fieldset + fieldset { margin-top: var(--s-5); }
+
+.qz-list { display: grid; gap: var(--s-5); }
+.qz-item { min-width: 0; }
+.qz-q legend, .qz-legend { display: block; font-size: var(--fs-md); line-height: var(--lh-md); font-weight: 600; margin-bottom: var(--s-3); padding: 0; outline: none; }
+.qz-num { display: inline-block; font-size: var(--fs-xs); color: var(--text-muted); margin-right: var(--s-2); font-weight: 500; }
+.qz-q .subject-tag { margin-right: var(--s-2); vertical-align: 2px; }
+.qz-bar {
+  position: sticky; bottom: 0; z-index: 5; margin: var(--s-5) calc(var(--s-5) * -1) calc(var(--s-5) * -1); padding: var(--s-3) var(--s-5);
+  display: flex; align-items: center; gap: var(--s-4); background: var(--surface); border-top: 1px solid var(--border); border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+@media (max-width: 520px) { .qz-bar { margin: var(--s-5) calc(var(--s-4) * -1) calc(var(--s-4) * -1); padding: var(--s-3) var(--s-4); gap: var(--s-3); } }
+.qz-bar .mono { font-size: var(--fs-sm); white-space: nowrap; }
+.qz-bar .rc-bar { flex: 1; }
+
+.qz-result { display: grid; gap: var(--s-5); }
+.qz-score { display: grid; gap: var(--s-5); align-items: center; }
+@media (min-width: 700px) { .qz-score { grid-template-columns: 240px 1fr; } }
+.qz-dial { background: var(--hero-bg); border: 1px solid var(--hero-border); border-radius: var(--r-lg); padding: var(--s-4); }
+.qz-dial svg { width: 100%; max-width: 210px; margin: 0 auto; overflow: visible; }
+.qz-score-text h2 { font-size: var(--fs-xl); line-height: var(--lh-xl); margin-top: var(--s-1); outline: none; }
+.qz-score-text p { margin-top: var(--s-2); color: var(--text-muted); max-width: 56ch; }
+.qz-score-text .eyebrow { color: var(--accent-text); margin-top: 0; }
+.qz-meta { font-size: var(--fs-sm); }
+.qz-topic-res { margin-top: 0; }
+.qz-topic-res li { grid-template-columns: minmax(0, 200px) 1fr 48px; }
+.qz-actions { gap: var(--s-2); }
+
+.qz-review .qz-item { padding: var(--s-4); border: 1px solid var(--border); border-left: 4px solid var(--success); border-radius: var(--r-md); background: var(--bg); }
+.qz-review .qz-item.is-wrong { border-left-color: var(--danger); }
+.qz-flag { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 600; margin-right: var(--s-2); vertical-align: 1px; }
+.qz-flag .lucide { width: 14px; height: 14px; }
+.qz-flag--ok { color: var(--success); }
+.qz-flag--bad { color: var(--danger); }
+.opt--static { cursor: default; }
+.opt--static:hover { border-color: var(--border); }
+.opt--static.is-right:hover { border-color: var(--success); }
+.opt--static.is-wrong:hover { border-color: var(--danger); }
+.qz-explain { margin-top: var(--s-3); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); }
+.qz-explain b { color: var(--text); }
+
+.qz-chart { height: 200px; margin-bottom: var(--s-4); }
+.table-wrap { overflow-x: auto; position: relative; } /* contain absolutely-positioned sr-only labels */
+.qz-table { margin-top: 0; min-width: 560px; }
+.qz-table td { vertical-align: middle; }
+.qz-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-1); }
+.qz-row-actions .btn--quiet { margin: 0; min-height: 36px; }

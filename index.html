@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoStudy AI – Trợ lý lập kế hoạch học tập</title>
+  <meta name="description" content="AutoStudy AI giúp sinh viên năm nhất ngành Công nghệ kỹ thuật ô tô lập kế hoạch học tập, học tập trung, tự kiểm tra và điều chỉnh tiến độ cùng Gia sư AI trên ChatGPT. Đề tài môn Công nghệ số.">
+  <meta name="theme-color" content="#0B1220">
+  <script>
+    /* apply saved theme before paint */
+    try { var t = localStorage.getItem("autostudy.theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="AutoStudy AI – về đầu trang">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#0B1220"/>
+        <path d="M9.6 27 A12 12 0 1 1 30.4 27" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M20 22 L28 13" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="22" r="3" fill="#F1F5F9"/>
+      </svg>
+      <span>AutoStudy AI<small>Công nghệ số · BVU</small></span>
+    </a>
+    <nav aria-label="Điều hướng chính" style="display:contents">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#top">Tổng quan</a></li>
+        <li><a href="#he-thong">Hệ thống</a></li>
+        <li><a href="#quy-trinh">Quy trình</a></li>
+        <li><a href="#chuc-nang">Chức năng</a></li>
+        <li><a href="#gia-su-ai">Gia sư AI</a></li>
+        <li><a href="#cong-cu">Công cụ</a></li>
+        <li><a href="#de-tai">Đề tài</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Chuyển chế độ sáng/tối">
+        <i data-lucide="moon" class="icon-moon"></i><i data-lucide="sun" class="icon-sun"></i>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Đề tài môn Công nghệ số · Ngành Công nghệ kỹ thuật ô tô</p>
+        <h1 id="hero-title">AutoStudy AI<span>Trợ lý lập kế hoạch học tập cho sinh viên năm nhất</span></h1>
+        <p class="slogan">Khởi động tri thức – Tăng tốc học tập – Làm chủ tương lai</p>
+        <p class="hero-lead">Nhập môn học, thời gian rảnh và hạn nộp bài. AutoStudy AI giúp bạn chia việc theo mức ưu tiên, học tập trung bằng Pomodoro, tự kiểm tra bằng Active Recall và nhờ Gia sư AI điều chỉnh kế hoạch khi bị trễ.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" id="cta-start" href="#quy-trinh"><span>Xem cách học với AutoStudy</span><i data-lucide="arrow-right"></i></a>
+          <a class="btn btn--secondary" data-gpt-link href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a>
+        </div>
+        <p class="hero-note"><i data-lucide="info"></i><span>Sản phẩm học tập do sinh viên thực hiện cho môn Công nghệ số tại Đại học Bà Rịa – Vũng Tàu, không phải hệ thống chính thức của nhà trường. Không cần đăng nhập.</span></p>
+      </div>
+
+      <div class="cluster" role="group" aria-labelledby="cluster-title">
+        <div class="cluster-top">
+          <span id="cluster-title">Bảng đồng hồ học tập</span>
+          <span class="live"><span class="dot" id="data-dot"></span><span id="data-state">Chưa có dữ liệu</span></span>
+        </div>
+        <div class="gauges">
+          <div class="gauge" id="gauge-progress" data-max="100" data-unit="%" data-label="Tiến độ nhiệm vụ"></div>
+          <div class="gauge" id="gauge-focus" data-max="300" data-unit="PHÚT" data-label="Tập trung tuần này"></div>
+        </div>
+        <div class="cluster-row">
+          <div class="fuel-head"><span>Nhiệm vụ đã hoàn thành</span><span class="mono" id="fuel-text">0 / 0</span></div>
+          <div class="fuel" id="fuel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fuel-scale" aria-hidden="true"><span>E</span><span>½</span><span>F</span></div>
+          <div class="today">
+            <h3>Việc hôm nay</h3>
+            <ul id="today-list"><li class="empty">Chưa có nhiệm vụ. Các số trên bảng này đọc từ dữ liệu bạn nhập trên chính trình duyệt này, không phải số mẫu.</li></ul>
+          </div>
+        </div>
+        <svg class="car-art" viewBox="0 0 300 70" aria-hidden="true">
+          <path class="body" fill="none" stroke-width="1.5" stroke-linejoin="round" d="M10 54 C10 47 14 44 24 42 L52 38 L80 22 C86 18 94 16 102 16 L150 16 C160 16 168 20 176 28 L190 40 L214 44 C222 46 226 50 226 54 L226 58 L10 58 Z"/>
+          <path class="body" fill="none" stroke-width="1.5" d="M88 24 L100 38 L176 38 L168 28 C162 22 156 20 148 20 L104 20 C96 20 92 21 88 24 Z"/>
+          <circle class="body" cx="56" cy="58" r="10" fill="#111A2C" stroke-width="1.5"/>
+          <circle class="body" cx="190" cy="58" r="10" fill="#111A2C" stroke-width="1.5"/>
+          <path class="wave near" fill="none" stroke-width="1.5" stroke-linecap="round" d="M236 40 Q242 48 236 56"/>
+          <path class="wave" fill="none" stroke-width="1.5" stroke-linecap="round" opacity=".8" d="M248 34 Q258 48 248 62"/>
+          <path class="wave" fill="none" stroke-width="1.5" stroke-linecap="round" opacity=".5" d="M260 28 Q274 48 260 68"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Vì sao cần AutoStudy AI</p>
+        <h2 id="why-title">Năm nhất đại học: không còn ai xếp lịch học thay bạn</h2>
+        <p>Phương pháp học ở đại học khác hẳn phổ thông. Những khó khăn dưới đây là lý do đề tài lấy việc lập kế hoạch làm chức năng trọng tâm.</p>
+      </div>
+      <div class="problems">
+        <div class="problem reveal">
+          <i data-lucide="clock-alert"></i>
+          <h3>Nhiều giờ tự học, nhưng dễ trôi qua</h3>
+          <p>Phần lớn thời gian tự học do bạn tự sắp xếp. Không có kế hoạch, bài tập dễ dồn lại sát hạn nộp.</p>
+        </div>
+        <div class="problem reveal">
+          <i data-lucide="list-tree"></i>
+          <h3>Nhiều môn, nhiều hạn, không biết bắt đầu từ đâu</h3>
+          <p>Môn đại cương, môn cơ sở ngành ô tô và bài tập nhóm chạy song song. Cần một cách chọn việc quan trọng trước và chia việc lớn thành phần nhỏ.</p>
+        </div>
+        <div class="problem reveal">
+          <i data-lucide="brain"></i>
+          <h3>Đọc lại nhiều lần nhưng vẫn quên</h3>
+          <p>Đọc đi đọc lại dễ tạo cảm giác đã hiểu. Tự kiểm tra trí nhớ và ôn lại theo khoảng cách giãn dần giúp kiến thức ở lại lâu hơn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THREE PRODUCTS ============ -->
+  <section class="section section--alt" id="he-thong" aria-labelledby="sys-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kiến trúc hệ thống</p>
+        <h2 id="sys-title">Ba sản phẩm, một hệ thống học tập</h2>
+        <p>Project quản lý môn học, Custom GPT gia sư và website dùng chung mục tiêu, chung bộ tài liệu mẫu và chuyển dữ liệu qua lại cho nhau.</p>
+      </div>
+      <div class="products">
+        <article class="product reveal">
+          <div class="product-head">
+            <span class="product-icon"><i data-lucide="folder-kanban"></i></span>
+            <div><p class="kicker">Sản phẩm 1 · ChatGPT Project</p><h3>Quản lý môn học</h3></div>
+          </div>
+          <p class="official">“Công nghệ số – AutoStudy AI – Quản lý học tập sinh viên năm nhất”</p>
+          <p>Nơi lưu đề cương, tài liệu, kế hoạch và nhật ký học tập của môn. Mỗi cuộc trò chuyện được đặt tên theo một nhiệm vụ để dễ tìm lại.</p>
+          <ul>
+            <li><i data-lucide="check"></i>Mẫu thời khóa biểu, kế hoạch, nhật ký, tự đánh giá</li>
+            <li><i data-lucide="check"></i>Chỉ dẫn Project: không tự tạo lịch học hay điểm số</li>
+          </ul>
+        </article>
+        <div class="link-arrow" aria-hidden="true"><i data-lucide="arrow-left-right"></i></div>
+        <article class="product product--core reveal">
+          <div class="product-head">
+            <span class="product-icon"><i data-lucide="bot"></i></span>
+            <div><p class="kicker">Sản phẩm 2 · Custom GPT</p><h3>Gia sư AI</h3></div>
+          </div>
+          <p class="official">“AutoStudy AI – Gia sư học tập thông minh”</p>
+          <p>Lập kế hoạch, giải thích kiến thức, tạo câu hỏi ôn tập, hỏi theo kiểu Socratic và đánh giá tiến độ dựa trên dữ liệu bạn cung cấp.</p>
+          <ul>
+            <li><i data-lucide="check"></i>6 chức năng, 8 câu hỏi mở đầu</li>
+            <li><i data-lucide="check"></i>Chạy trên ChatGPT, website chỉ mở liên kết</li>
+          </ul>
+        </article>
+        <div class="link-arrow" aria-hidden="true"><i data-lucide="arrow-left-right"></i></div>
+        <article class="product reveal">
+          <div class="product-head">
+            <span class="product-icon"><i data-lucide="monitor-smartphone"></i></span>
+            <div><p class="kicker">Sản phẩm 3 · Website</p><h3>Công cụ học tập</h3></div>
+          </div>
+          <p class="official">Trang bạn đang xem</p>
+          <p>Kế hoạch, Pomodoro, flashcard, lịch ôn tập, kiểm tra và bảng tiến độ chạy ngay trên trình duyệt. Dữ liệu lưu trên máy của bạn.</p>
+          <ul>
+            <li><i data-lucide="check"></i>Không đăng nhập, không API Key</li>
+            <li><i data-lucide="check"></i>Xuất CSV sang Google Sheets</li>
+          </ul>
+        </article>
+      </div>
+      <div class="flows">
+        <p class="flow reveal"><i data-lucide="send"></i><span><strong>Website → Gia sư AI</strong>Kế hoạch bạn nhập được chuyển thành prompt, sao chép một lần rồi mở GPT.</span></p>
+        <p class="flow reveal"><i data-lucide="files"></i><span><strong>Tài liệu mẫu → Project và GPT</strong>Cùng một bộ mẫu dùng cho tệp của Project và Knowledge của GPT.</span></p>
+        <p class="flow reveal"><i data-lucide="sheet"></i><span><strong>Kết quả → Google Sheets</strong>Bảng tiến độ xuất CSV để lưu trữ và gửi cho Gia sư AI đánh giá.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKFLOW ============ -->
+  <section class="section" id="quy-trinh" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Quy trình học tập</p>
+        <h2 id="flow-title">Một vòng học, mười bước. Dùng bước nào bạn cần.</h2>
+        <p>Mỗi bước gắn với một phương pháp và một công cụ cụ thể, giống việc chuyển số theo tốc độ: không phải lúc nào cũng cần đi hết.</p>
+      </div>
+      <ol class="phases">
+        <li class="phase reveal">
+          <div class="phase-name"><h3>Khởi động</h3><span>Lập kế hoạch</span></div>
+          <ol class="steps">
+            <li class="step"><span class="gear">1</span><div><p>Nhập mục tiêu và thời gian rảnh</p><small><i data-lucide="calendar-days"></i>Kế hoạch học tập</small></div></li>
+            <li class="step"><span class="gear">2</span><div><p>Chia nhỏ nội dung cần học</p><small><i data-lucide="bot"></i>Gia sư AI</small></div></li>
+          </ol>
+        </li>
+        <li class="phase reveal">
+          <div class="phase-name"><h3>Tăng tốc</h3><span>Học</span></div>
+          <ol class="steps" start="3">
+            <li class="step"><span class="gear">3</span><div><p>Học kiến thức mới theo phiên 25 phút</p><small><i data-lucide="timer"></i>Pomodoro</small></div></li>
+            <li class="step"><span class="gear">4</span><div><p>Tự kiểm tra trí nhớ</p><small><i data-lucide="layers"></i>Active Recall</small></div></li>
+            <li class="step"><span class="gear">5</span><div><p>Hỏi sâu phần chưa hiểu</p><small><i data-lucide="message-circle-question"></i>Socratic</small></div></li>
+          </ol>
+        </li>
+        <li class="phase reveal">
+          <div class="phase-name"><h3>Dò đường</h3><span>Tra cứu</span></div>
+          <ol class="steps" start="6">
+            <li class="step"><span class="gear">6</span><div><p>Hỏi đáp trên giáo trình PDF</p><small><i data-lucide="file-text"></i>ChatPDF</small></div></li>
+            <li class="step"><span class="gear">7</span><div><p>Tìm tài liệu, kiểm chứng thông tin</p><small><i data-lucide="search-check"></i>SciSpace · Perplexity</small></div></li>
+          </ol>
+        </li>
+        <li class="phase reveal">
+          <div class="phase-name"><h3>Bảo dưỡng</h3><span>Củng cố</span></div>
+          <ol class="steps" start="8">
+            <li class="step"><span class="gear">8</span><div><p>Xếp lịch ôn ngắt quãng</p><small><i data-lucide="repeat"></i>Spaced Repetition</small></div></li>
+            <li class="step"><span class="gear">9</span><div><p>Ghi kết quả vào bảng tiến độ</p><small><i data-lucide="gauge"></i>Tiến độ học tập</small></div></li>
+            <li class="step"><span class="gear">10</span><div><p>Đánh giá, chỉnh kế hoạch tuần sau</p><small><i data-lucide="bot"></i>Gia sư AI</small></div></li>
+          </ol>
+        </li>
+      </ol>
+      <p class="workflow-tip reveal"><i data-lucide="lightbulb"></i><span><strong>Chọn theo tình huống.</strong> Sắp thi: ưu tiên bước 4 và 8. Có bài tập nhóm lớn: bắt đầu ở bước 1–2. Đọc giáo trình khó: bước 5 và 6. Bị trễ kế hoạch: đi thẳng tới bước 10.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section class="section section--alt" id="chuc-nang" aria-labelledby="mod-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Công cụ trên website</p>
+        <h2 id="mod-title">Mỗi phương pháp học là một công cụ dùng được</h2>
+        <p>Không chỉ giới thiệu lý thuyết. Các công cụ dưới đây lưu dữ liệu thật của bạn trên trình duyệt. Nhãn trạng thái cho biết công cụ nào đã sẵn sàng.</p>
+      </div>
+
+      <div class="bento">
+        <article class="module m-planner reveal" data-module="planner">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="calendar-days"></i><h3>Kế hoạch học tập</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <p>Nhập môn học, mục tiêu, thời gian rảnh, hạn nộp và mức ưu tiên. <strong>Công cụ lập lịch tự động</strong> (dựa trên quy tắc, không phải AI) xếp nhiệm vụ vào khung giờ trống, không trùng giờ và không vượt quá thời gian bạn có.</p>
+          <div class="planner-ui" aria-label="Minh họa giao diện lịch tuần" role="img">
+            <div class="planner-bar">
+              <span class="seg"><span>Ngày</span><span class="on">Tuần</span><span>Tháng</span></span>
+              <span class="demo-label">Minh họa giao diện</span>
+            </div>
+            <div class="week" aria-hidden="true">
+              <div class="wh"></div><div class="wh">T2</div><div class="wh">T3</div><div class="wh">T4</div><div class="wh">T5</div><div class="wh">T6</div><div class="wh">T7</div><div class="wh">CN</div>
+              <div class="tm">07:00</div><div class="busy"></div><div class="busy"></div><div></div><div class="busy"></div><div class="busy"></div><div></div><div></div>
+              <div class="tm">09:00</div><div class="busy"></div><div class="slot"><span class="task md">Ví dụ: Prompt</span></div><div class="busy"></div><div class="busy"></div><div></div><div class="slot"><span class="task hi">Ví dụ: Ôn thi</span></div><div></div>
+              <div class="tm">14:00</div><div class="slot"><span class="task hi">Ví dụ: Bài tập</span></div><div class="busy"></div><div class="busy"></div><div class="slot"><span class="task md">Ví dụ: Flashcard</span></div><div class="busy"></div><div></div><div></div>
+              <div class="tm">19:30</div><div></div><div class="slot"><span class="task md">Ví dụ: Đọc PDF</span></div><div></div><div></div><div class="slot"><span class="task md">Ví dụ: Ôn lại</span></div><div></div><div></div>
+            </div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="busy" style="background:repeating-linear-gradient(135deg,var(--border) 0 3px,transparent 3px 6px)"></i>Giờ học trên lớp</span>
+              <span><i style="background:var(--accent)"></i>Ưu tiên cao</span>
+              <span><i style="background:var(--primary)"></i>Ưu tiên vừa</span>
+            </div>
+          </div>
+          <ul class="planner-points">
+            <li><i data-lucide="check"></i>Xem theo ngày, tuần, tháng</li>
+            <li><i data-lucide="check"></i>Sửa, xóa, đánh dấu hoàn thành</li>
+            <li><i data-lucide="check"></i>Lọc theo trạng thái, tìm kiếm</li>
+            <li><i data-lucide="check"></i>Xuất CSV hoặc in ra PDF</li>
+            <li><i data-lucide="check"></i>Nút “Lập kế hoạch cùng Gia sư AI” tạo sẵn prompt</li>
+            <li><i data-lucide="check"></i>Cảnh báo khi kế hoạch vượt quá giờ rảnh</li>
+          </ul>
+          <a class="btn btn--primary open-link" data-open="planner" hidden>Mở Kế hoạch học tập <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-pomodoro reveal" data-module="pomodoro">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="timer"></i><h3>Pomodoro</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <div class="pomo">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-track" cx="50" cy="50" r="42" fill="none" stroke-width="8"/>
+              <circle class="ring-val" cx="50" cy="50" r="42" fill="none" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 50 50)"/>
+              <text x="50" y="56" text-anchor="middle">25:00</text>
+            </svg>
+            <ul>
+              <li><b>25</b> phút tập trung</li>
+              <li><b>5</b> phút nghỉ ngắn</li>
+              <li><b>15</b> phút nghỉ dài sau 4 phiên</li>
+            </ul>
+          </div>
+          <p>Tùy chỉnh thời lượng; lưu số phiên và tổng thời gian tập trung vào bảng đồng hồ.</p>
+          <a class="btn btn--secondary btn--sm open-link" data-open="pomodoro" hidden>Mở Pomodoro <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-recall reveal" data-module="recall">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="layers"></i><h3>Active Recall</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <button class="flashcard" type="button" aria-pressed="false" id="demo-card" aria-label="Thẻ mẫu. Bấm để lật xem đáp án">
+            <span class="flashcard-inner">
+              <span class="face front">
+                <span class="demo-label"><span>Thẻ mẫu · Ô tô</span><span>Mặt trước</span></span>
+                <span class="q">Cảm biến tốc độ bánh xe trong hệ thống ABS đo gì, và để làm gì?</span>
+                <span class="hint"><i data-lucide="rotate-3d"></i>Tự trả lời trước, rồi bấm để lật</span>
+              </span>
+              <span class="face back" aria-hidden="true">
+                <span class="demo-label"><span>Đáp án</span><span>Mặt sau</span></span>
+                <span class="q">Đo tốc độ quay của từng bánh xe. Khi một bánh giảm tốc quá nhanh so với các bánh còn lại (sắp bị bó cứng), bộ điều khiển ABS giảm áp suất phanh ở bánh đó.</span>
+                <span class="hint"><i data-lucide="rotate-3d"></i>Bấm để lật lại</span>
+              </span>
+            </span>
+          </button>
+          <p>Đáp án chỉ hiện khi bạn lật thẻ. Đánh dấu đã nhớ hoặc chưa nhớ, thống kê theo môn.</p>
+          <a class="btn btn--secondary btn--sm open-link" data-open="recall" hidden>Mở Flashcard <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-spaced reveal" data-module="spaced">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="repeat"></i><h3>Spaced Repetition</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <ol class="timeline" aria-label="Lịch ôn tập tham khảo">
+            <li><span class="n">1</span>Học mới</li>
+            <li><span class="n">2</span>Ôn 1</li>
+            <li><span class="n">4</span>Ôn 2</li>
+            <li><span class="n">8</span>Ôn 3</li>
+            <li><span class="n">15</span>Ôn 4</li>
+            <li><span class="n">31</span>Ôn 5</li>
+          </ol>
+          <p>Lịch tham khảo theo ngày. Khoảng cách giãn ra khi bạn nhớ tốt và rút ngắn khi bạn quên.</p>
+          <div class="status-legend"><span class="badge badge--warn"><i data-lucide="clock"></i>Đến hạn</span><span class="badge" style="color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)"><i data-lucide="alert-triangle"></i>Quá hạn</span><span class="badge badge--ok"><i data-lucide="check"></i>Đã xong</span></div>
+          <a class="btn btn--secondary btn--sm open-link" data-open="spaced" hidden>Mở lịch ôn tập <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-socratic reveal" data-module="socratic">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="message-circle-question"></i><h3>Socratic</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <ol class="chain" aria-label="Ví dụ chuỗi câu hỏi gợi mở">
+            <li>Vì sao sinh viên cần lập kế hoạch học tập?</li>
+            <li>Điều gì xảy ra khi bạn không đặt thời hạn hoàn thành?</li>
+            <li>Làm sao biết nhiệm vụ nào cần ưu tiên?</li>
+          </ol>
+          <p>Không đưa đáp án ngay: từng câu hỏi dẫn bạn tự suy luận. Mở Gia sư AI với prompt Socratic có sẵn để đi tiếp.</p>
+          <a class="btn btn--secondary btn--sm open-link" data-open="socratic" hidden>Mở Socratic <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-quiz reveal" data-module="quiz">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="clipboard-check"></i><h3>Kiểm tra kiến thức</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <div class="topics"><span>Công nghệ số</span><span>Trí tuệ nhân tạo</span><span>Kỹ năng học tập</span><span>Quản lý thời gian</span><span>Kỹ thuật ô tô cơ bản</span></div>
+          <p>Trắc nghiệm luyện tập: chấm điểm tự động, chỉ ra câu đúng sai, giải thích từng đáp án, lưu lịch sử. Đây là bộ câu hỏi luyện tập, không phải đề thi của trường.</p>
+          <a class="btn btn--secondary btn--sm open-link" data-open="quiz" hidden>Làm bài kiểm tra <i data-lucide="arrow-right"></i></a>
+        </article>
+
+        <article class="module m-progress reveal" data-module="progress">
+          <div class="module-head">
+            <div class="module-title"><i data-lucide="gauge"></i><h3>Tiến độ học tập</h3></div>
+            <span class="module-status"></span>
+          </div>
+          <ul class="charts-list">
+            <li><i data-lucide="chart-line"></i>Tiến độ theo tuần</li>
+            <li><i data-lucide="chart-pie"></i>Tỷ lệ hoàn thành</li>
+            <li><i data-lucide="chart-column"></i>Thời gian theo môn</li>
+            <li><i data-lucide="timer"></i>Số phiên Pomodoro</li>
+            <li><i data-lucide="clipboard-check"></i>Kết quả kiểm tra</li>
+            <li><i data-lucide="layers"></i>Mức nhớ flashcard</li>
+          </ul>
+          <p>Bảng tiến độ 11 cột, xuất CSV để đưa sang Google Sheets. Có xuất và nhập tệp sao lưu dữ liệu cá nhân.</p>
+          <a class="btn btn--secondary btn--sm open-link" data-open="progress" hidden>Xem tiến độ <i data-lucide="arrow-right"></i></a>
+        </article>
+      </div>
+
+      <p class="also reveal"><strong>Cũng có trên website:</strong> Kiến thức môn học (chủ đề đề xuất, sẽ cập nhật theo đề cương chính thức) · Kho tài liệu có tìm kiếm và lọc · Biểu mẫu góp ý.</p>
+    </div>
+  </section>
+
+  <!-- ============ AI TUTOR ============ -->
+  <section class="section" id="gia-su-ai" aria-labelledby="tutor-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Chức năng trọng tâm</p>
+        <h2 id="tutor-title">Gia sư AI chạy trên ChatGPT, không phải chatbot giả lập</h2>
+        <p>Nút trò chuyện mở Custom GPT trong tab mới trên ChatGPT. Website không giả lập câu trả lời của AI và không chứa API Key.</p>
+      </div>
+      <div class="tutor">
+        <div class="tutor-card reveal">
+          <div class="tutor-id">
+            <svg class="avatar" viewBox="0 0 72 72" aria-hidden="true">
+              <rect width="72" height="72" rx="18" fill="#0B1220"/>
+              <rect x="14" y="20" width="44" height="34" rx="10" fill="#1E293B" stroke="#2563EB" stroke-width="2"/>
+              <path d="M24 40 A7 7 0 1 1 34 40" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M38 40 A7 7 0 1 1 48 40" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M29 39 L32 34" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+              <path d="M43 39 L46 34" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+              <path d="M30 48 H42" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M36 20 V12" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="36" cy="11" r="3" fill="#F97316"/>
+            </svg>
+            <div>
+              <h3>AutoStudy AI – Gia sư học tập thông minh</h3>
+              <p>Custom GPT cho sinh viên năm nhất, định hướng ngành Công nghệ kỹ thuật ô tô</p>
+            </div>
+          </div>
+          <p class="greeting">“Chào bạn! Hãy cho mình biết các môn đang học, thời khóa biểu và thời gian rảnh mỗi ngày, mình sẽ cùng bạn lập kế hoạch học tập phù hợp.”<small>Lời chào gợi ý trong phần Instructions của GPT, không phải câu trả lời thật của AI.</small></p>
+          <ul class="functions">
+            <li><i data-lucide="calendar-days"></i><div><b>Lập kế hoạch cá nhân</b><span>Bảng theo ngày, tuần, tháng; không trùng giờ</span></div></li>
+            <li><i data-lucide="timer"></i><div><b>Quản lý thời gian</b><span>Pomodoro, ưu tiên, chống trì hoãn</span></div></li>
+            <li><i data-lucide="book-open"></i><div><b>Giải thích kiến thức</b><span>Ví dụ công nghệ số và ô tô, không bịa nguồn</span></div></li>
+            <li><i data-lucide="layers"></i><div><b>Ôn tập và kiểm tra</b><span>Trắc nghiệm, tự luận, flashcard, lịch ôn</span></div></li>
+            <li><i data-lucide="message-circle-question"></i><div><b>Học theo Socratic</b><span>Hỏi gợi mở, không đưa đáp án ngay</span></div></li>
+            <li><i data-lucide="gauge"></i><div><b>Theo dõi tiến độ</b><span>Chỉ đánh giá từ dữ liệu bạn cung cấp</span></div></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--accent" data-gpt-link data-gpt-primary href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a>
+            <button class="btn btn--secondary" type="button" id="copy-plan-prompt"><i data-lucide="copy"></i>Sao chép prompt lập kế hoạch</button>
+          </div>
+          <p class="config-note" id="gpt-config-note" hidden><i data-lucide="wrench"></i><span>Gia sư AI chưa có đường dẫn. Sau khi xuất bản Custom GPT, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code>. Trong lúc chờ, bạn có thể sao chép prompt rồi dán vào <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>.</span></p>
+        </div>
+
+        <div class="starters reveal">
+          <h3>Câu hỏi gợi ý</h3>
+          <p>Bấm để sao chép, rồi dán vào Gia sư AI. Đây cũng là 8 Conversation Starters của GPT.</p>
+          <div class="chips" id="starters">
+            <button class="chip" type="button">Hãy lập kế hoạch học tập cho tôi trong tuần này.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Hướng dẫn tôi quản lý thời gian học tập hiệu quả.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Giúp tôi ôn tập môn Công nghệ số.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Tạo câu hỏi Active Recall cho tôi.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Hãy xây dựng lịch ôn tập trước kỳ thi.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Giải thích kiến thức kỹ thuật ô tô dành cho sinh viên năm nhất.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Đánh giá và điều chỉnh tiến độ học tập của tôi.<i data-lucide="copy"></i></button>
+            <button class="chip" type="button">Hãy hướng dẫn tôi học bằng phương pháp Socratic.<i data-lucide="copy"></i></button>
+          </div>
+          <ol class="howto">
+            <li><span><b>Sao chép</b> một câu gợi ý hoặc prompt lập kế hoạch.</span></li>
+            <li><span><b>Mở Gia sư AI</b> (cần tài khoản ChatGPT của riêng bạn).</span></li>
+            <li><span><b>Dán và bổ sung</b> thời khóa biểu, hạn nộp thật. Gia sư chỉ đánh giá dựa trên những gì bạn cung cấp.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section class="section section--alt" id="trang-thai" aria-labelledby="status-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Minh bạch</p>
+        <h2 id="status-title">Phần nào đã chạy, phần nào dùng quy tắc, phần nào cần cấu hình</h2>
+        <p>Đề tài phân biệt rõ chức năng hoàn thành, chức năng dựa trên quy tắc và chức năng cần thêm đường dẫn thật.</p>
+      </div>
+      <div class="status-grid">
+        <div class="status-col reveal">
+          <h3><i data-lucide="monitor-check"></i>Công cụ trên trình duyệt</h3>
+          <p>Trạng thái từng trang chức năng của website.</p>
+          <ul class="status-list" id="module-status-list"></ul>
+        </div>
+        <div class="status-col reveal">
+          <h3><i data-lucide="cog"></i>Dựa trên quy tắc, không phải AI</h3>
+          <p>Các phần này tính toán theo công thức cố định, nên không được gọi là AI.</p>
+          <ul class="status-list">
+            <li>Lập lịch tự động theo giờ rảnh, hạn nộp, ưu tiên <span class="badge badge--rule">Quy tắc</span></li>
+            <li>Lịch ôn 1 – 2 – 4 – 8 – 15 – 31 ngày <span class="badge badge--rule">Quy tắc</span></li>
+            <li>Chấm điểm trắc nghiệm <span class="badge badge--rule">Quy tắc</span></li>
+            <li>Gợi ý phương pháp trên bảng tổng quan <span class="badge badge--rule">Quy tắc</span></li>
+          </ul>
+        </div>
+        <div class="status-col reveal">
+          <h3><i data-lucide="wrench"></i>Cần đường dẫn thật</h3>
+          <p>Điền trong <code class="mono">js/config.js</code> sau khi tạo xong.</p>
+          <ul class="status-list" id="config-status-list"></ul>
+        </div>
+      </div>
+      <p class="data-note reveal"><i data-lucide="hard-drive"></i><span><strong>Dữ liệu của bạn ở đâu?</strong> Kế hoạch, phiên Pomodoro, flashcard và điểm kiểm tra lưu bằng LocalStorage trên trình duyệt bạn đang dùng. Dữ liệu không tự đồng bộ giữa máy tính và điện thoại, và sẽ mất nếu xóa dữ liệu trình duyệt. Hãy xuất tệp sao lưu định kỳ. Website không thu thập thông tin cá nhân.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section class="section" id="cong-cu" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Công cụ nghiên cứu</p>
+        <h2 id="tools-title">Tra cứu bằng AI, nhưng luôn kiểm tra nguồn</h2>
+        <p>Các công cụ bên ngoài mở trong tab mới. Website không tích hợp API của chúng.</p>
+      </div>
+      <div class="tools">
+        <ul class="tool-list reveal">
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Ch</span><div><h3>ChatGPT</h3><p>Hỏi đáp, giải thích bài học, nơi chạy Gia sư AI.</p></div><a href="https://chatgpt.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> ChatGPT (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Pd</span><div><h3>ChatPDF</h3><p>Tải giáo trình PDF lên rồi đặt câu hỏi; mở lại trang được trích để đối chiếu.</p></div><a href="https://www.chatpdf.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> ChatPDF (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Sc</span><div><h3>SciSpace</h3><p>Đọc và tìm hiểu bài báo khoa học, nhờ giải thích đoạn khó.</p></div><a href="https://scispace.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> SciSpace (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Px</span><div><h3>Perplexity</h3><p>Tìm kiếm có kèm nguồn; bấm vào từng nguồn để kiểm tra.</p></div><a href="https://www.perplexity.ai/" target="_blank" rel="noopener">Mở<span class="sr-only"> Perplexity (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">GS</span><div><h3>Google Scholar</h3><p>Tìm bài báo và tài liệu học thuật.</p></div><a href="https://scholar.google.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> Google Scholar (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Dr</span><div><h3>Google Drive</h3><p>Lưu tài liệu môn học theo thư mục, đặt tên tệp thống nhất.</p></div><a href="https://drive.google.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> Google Drive (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Ca</span><div><h3>Google Calendar</h3><p>Đặt lịch học và nhắc hạn nộp bài.</p></div><a href="https://calendar.google.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> Google Calendar (tab mới)</span><i data-lucide="external-link"></i></a></li>
+          <li class="tool"><span class="tool-mono" aria-hidden="true">Sh</span><div><h3>Google Sheets</h3><p>Nhập tệp CSV tiến độ từ website để lưu trữ và chia sẻ.</p></div><a href="https://sheets.google.com/" target="_blank" rel="noopener">Mở<span class="sr-only"> Google Sheets (tab mới)</span><i data-lucide="external-link"></i></a></li>
+        </ul>
+        <aside class="verify reveal" aria-labelledby="verify-title">
+          <h3 id="verify-title"><i data-lucide="shield-check"></i>Kiểm chứng trong 3 bước</h3>
+          <p>Câu trả lời của AI có thể sai dù được trình bày rất tự tin. Trước khi dùng một thông tin cho bài tập:</p>
+          <ol>
+            <li><span><b>Mở nguồn gốc.</b> Không có nguồn, hoặc nguồn không mở được, thì chưa dùng.</span></li>
+            <li><span><b>Đối chiếu</b> với giáo trình, tài liệu của giảng viên hoặc một nguồn độc lập thứ hai.</span></li>
+            <li><span><b>Ghi nguồn</b> khi sử dụng, và ghi rõ phần nào có hỗ trợ của AI.</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--alt" id="de-tai" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Giới thiệu đề tài</p>
+        <h2 id="about-title">Xây dựng trợ lý AI hỗ trợ lập kế hoạch học tập cho sinh viên năm nhất</h2>
+      </div>
+      <div class="about">
+        <dl class="facts reveal">
+          <div><dt>Trường</dt><dd>Đại học Bà Rịa – Vũng Tàu (BVU)</dd></div>
+          <div><dt>Môn học</dt><dd>Công nghệ số</dd></div>
+          <div><dt>Ngành</dt><dd>Công nghệ kỹ thuật ô tô</dd></div>
+          <div><dt>Sản phẩm</dt><dd>AutoStudy AI: ChatGPT Project, Custom GPT, website</dd></div>
+          <div><dt>Đối tượng</dt><dd>Sinh viên năm nhất, đặc biệt ngành Công nghệ kỹ thuật ô tô</dd></div>
+          <div><dt>Sinh viên thực hiện</dt><dd data-student="name"></dd></div>
+          <div><dt>MSSV</dt><dd data-student="id"></dd></div>
+          <div><dt>Lớp</dt><dd data-student="className"></dd></div>
+          <div><dt>Giảng viên hướng dẫn</dt><dd data-student="advisor"></dd></div>
+        </dl>
+        <div class="about-side reveal">
+          <h3>Công nghệ sử dụng</h3>
+          <p>HTML, CSS, JavaScript; LocalStorage để lưu dữ liệu; Chart.js cho biểu đồ; Lucide Icons; GitHub Pages để triển khai; Google Forms và Google Sheets cho góp ý; Custom GPT trên ChatGPT cho Gia sư AI.</p>
+          <h3 style="margin-top:var(--s-5)">Hạn chế</h3>
+          <p>Dữ liệu không đồng bộ giữa các thiết bị. Gia sư AI cần tài khoản ChatGPT và chạy ngoài website. Nội dung kiến thức là chủ đề đề xuất, cần cập nhật khi có đề cương chính thức.</p>
+          <p class="disclaimer">Website là sản phẩm học tập của sinh viên, không phải hệ thống chính thức của Đại học Bà Rịa – Vũng Tàu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="section closing" aria-labelledby="close-title">
+    <div class="container">
+      <p class="eyebrow">Bắt đầu từ một kế hoạch nhỏ</p>
+      <h2 class="slogan-big" id="close-title">Khởi động tri thức – Tăng tốc học tập – Làm chủ tương lai</h2>
+      <div class="btn-row">
+        <a class="btn btn--primary" id="cta-start-2" href="#quy-trinh"><span>Xem cách học với AutoStudy</span><i data-lucide="arrow-right"></i></a>
+        <a class="btn btn--secondary" data-gpt-link href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>AutoStudy AI</h3>
+        <p>Đề tài môn Công nghệ số, ngành Công nghệ kỹ thuật ô tô, Đại học Bà Rịa – Vũng Tàu. Sản phẩm học tập của sinh viên, không phải hệ thống chính thức của nhà trường.</p>
+      </div>
+      <div>
+        <h3>Trên trang này</h3>
+        <ul>
+          <li><a href="#he-thong">Kiến trúc hệ thống</a></li>
+          <li><a href="#quy-trinh">Quy trình học tập</a></li>
+          <li><a href="#chuc-nang">Chức năng</a></li>
+          <li><a href="#trang-thai">Trạng thái chức năng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Dữ liệu và quyền riêng tư</h3>
+        <ul>
+          <li>Không đăng nhập, không thu thập thông tin cá nhân</li>
+          <li>Dữ liệu lưu trên trình duyệt (LocalStorage)</li>
+          <li>Không chứa API Key</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">Biểu tượng: Lucide (giấy phép ISC). Font: Be Vietnam Pro, JetBrains Mono (SIL Open Font License). Hình minh họa ô tô và đồng hồ được vẽ riêng cho đề tài.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

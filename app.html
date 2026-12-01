@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoStudy AI – Không gian học tập</title>
+  <meta name="description" content="Không gian học tập AutoStudy AI: tổng quan, kế hoạch học tập, Pomodoro, flashcard, ôn tập ngắt quãng và tiến độ. Dữ liệu lưu trên trình duyệt của bạn.">
+  <meta name="theme-color" content="#0B1220">
+  <script>
+    try { var t = localStorage.getItem("autostudy.theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    try { if (localStorage.getItem("autostudy.sidebar") === "collapsed") document.documentElement.classList.add("sb-collapsed"); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/recall.css">
+  <link rel="stylesheet" href="css/revision.css">
+  <link rel="stylesheet" href="css/socratic.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/progress.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#view">Bỏ qua đến nội dung chính</a>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Menu ứng dụng">
+    <div class="sb-head">
+      <a class="brand" href="index.html" aria-label="AutoStudy AI – trang giới thiệu">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0B1220"/>
+          <path d="M9.6 27 A12 12 0 1 1 30.4 27" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M20 22 L28 13" stroke="#F97316" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="22" r="3" fill="#F1F5F9"/>
+        </svg>
+        <span class="sb-label">AutoStudy AI<small>Công nghệ số · BVU</small></span>
+      </a>
+      <button class="icon-btn sb-close" id="sb-close" type="button" aria-label="Đóng menu"><i data-lucide="x"></i></button>
+    </div>
+    <nav aria-label="Chức năng">
+      <ul class="sb-nav" id="sb-nav"></ul>
+    </nav>
+    <div class="sb-foot">
+      <button class="sb-collapse" id="sb-collapse" type="button" aria-label="Thu gọn menu" aria-pressed="false">
+        <i data-lucide="panel-left-close"></i><span class="sb-label">Thu gọn menu</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sb-overlay" id="sb-overlay" hidden></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
+      <p class="topbar-title" id="topbar-title">AutoStudy AI</p>
+      <div class="topbar-actions">
+        <a class="timer-chip" id="timer-chip" href="#pomodoro" hidden><i data-lucide="timer"></i><span class="tc-time mono">25:00</span><span class="tc-mode">Tập trung</span><span class="sr-only">, mở Pomodoro</span></a>
+        <span class="save-state" id="save-state" title="Dữ liệu lưu trên trình duyệt này"><i data-lucide="hard-drive"></i><span>Lưu trên trình duyệt</span></span>
+        <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Chuyển chế độ sáng/tối">
+          <i data-lucide="moon" class="icon-moon"></i><i data-lucide="sun" class="icon-sun"></i>
+        </button>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/scheduler.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/pomodoro.js"></script>
+<script src="data/flashcards.js"></script>
+<script src="data/questions.js"></script>
+<script src="js/recall.js"></script>
+<script src="js/revision.js"></script>
+<script src="data/socratic.js"></script>
+<script src="js/socratic.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

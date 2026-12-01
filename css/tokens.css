@@ -1,0 +1,76 @@
+/* AutoStudy AI — design tokens. Values and roles: see DESIGN.md */
+:root {
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-2: #E2E8F0;
+  --border: #CBD5E1;
+  --text: #0B1220;
+  --text-muted: #475569;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --link: #1D4ED8;
+  --on-primary: #FFFFFF;
+  --accent: #F97316;
+  --accent-text: #C2410C;
+  --on-accent: #0B1220;
+  --success: #15803D;
+  --warning: #B45309;
+  --danger: #B91C1C;
+  --hero-bg: #0B1220;          /* the instrument panel stays dark in both themes */
+  --hero-surface: #111A2C;
+  --hero-border: #2A3850;
+  --hero-text: #F1F5F9;
+  --hero-muted: #94A3B8;
+
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-xs: 0.75rem;   --lh-xs: 1rem;
+  --fs-sm: 0.875rem;  --lh-sm: 1.25rem;
+  --fs-base: 1rem;    --lh-base: 1.625rem;
+  --fs-md: 1.125rem;  --lh-md: 1.75rem;
+  --fs-lg: 1.375rem;  --lh-lg: 1.875rem;
+  --fs-xl: 1.75rem;   --lh-xl: 2.25rem;
+  --fs-2xl: 2.5rem;   --lh-2xl: 3rem;
+  --fs-3xl: 3.25rem;  --lh-3xl: 3.625rem;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --content: 1180px;
+  --gutter: 16px;
+  --section: var(--s-8);
+
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --shadow-1: 0 1px 2px rgba(11, 18, 32, .06), 0 2px 8px rgba(11, 18, 32, .05);
+  --shadow-2: 0 8px 28px rgba(11, 18, 32, .18);
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1220; --surface: #111A2C; --surface-2: #1E293B; --border: #2A3850;
+    --text: #F1F5F9; --text-muted: #94A3B8;
+    --primary-hover: #3B82F6; --link: #60A5FA;
+    --accent-text: #FB923C;
+    --success: #4ADE80; --warning: #FBBF24; --danger: #F87171;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-2: 0 8px 28px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220; --surface: #111A2C; --surface-2: #1E293B; --border: #2A3850;
+  --text: #F1F5F9; --text-muted: #94A3B8;
+  --primary-hover: #3B82F6; --link: #60A5FA;
+  --accent-text: #FB923C;
+  --success: #4ADE80; --warning: #FBBF24; --danger: #F87171;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-2: 0 8px 28px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; --section: var(--s-9); } }

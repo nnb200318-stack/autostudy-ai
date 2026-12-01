@@ -1,0 +1,6 @@
+# Cấu hình cục bộ của công cụ, không đưa lên GitHub
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
