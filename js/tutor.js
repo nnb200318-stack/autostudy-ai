@@ -44,7 +44,7 @@
     if (gpt) return { url: gpt, prompt: task || "", fits: !task, custom: true };
     var url = "https://chatgpt.com/?q=" + encodeURIComponent(task ? INTRO + "\n\n" + task : prompt);
     if (url.length <= MAX_URL) return { url: url, prompt: prompt, fits: true, custom: false };
-    return { url: "https://chatgpt.com/", prompt: INTRO + "\n\n" + task, fits: false, custom: false };
+    return { url: "https://chatgpt.com/", prompt: task ? INTRO + "\n\n" + task : prompt, fits: false, custom: false };
   }
 
   function copy(text) {

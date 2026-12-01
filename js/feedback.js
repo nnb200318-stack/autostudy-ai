@@ -57,13 +57,7 @@
       '<p class="panel-sub">Website chưa có đường dẫn Google Forms nên chưa nhận góp ý. Trang này không hiện biểu mẫu giả và không báo “đã gửi” khi chưa có nơi lưu thật.</p>' +
       '<h3 class="fb-sub">Biểu mẫu sẽ gồm 9 câu hỏi</h3><ol class="fb-qs">' +
       QUESTIONS.map(function (q) { return "<li><span>" + q[0] + "</span><small>" + q[1] + "</small></li>"; }).join("") + "</ol>" +
-      '<details class="rules fb-guide"><summary>Cách tạo biểu mẫu (dành cho nhóm thực hiện)</summary><ol>' +
-      "<li>Mở <b>script.google.com</b>, bấm <b>Dự án mới</b>.</li>" +
-      "<li>Xóa mã mẫu, dán toàn bộ tệp <code>tools/tao-form-gop-y.gs</code> trong mã nguồn website, bấm <b>Lưu</b>.</li>" +
-      "<li>Chọn hàm <b>taoFormGopY</b>, bấm <b>Chạy</b>, cấp quyền cho tài khoản của bạn.</li>" +
-      "<li>Mở <b>Nhật ký thực thi</b>, sao chép dòng <b>LINK ĐIỀN FORM</b>.</li>" +
-      "<li>Dán vào <code>feedbackFormUrl</code> trong <code>js/config.js</code>. Biểu mẫu sẽ hiện ngay trên trang này.</li>" +
-      "</ol></details></section>";
+      "<p class=\"hint\">Chưa mở nhận góp ý. Bạn có thể quay lại khi biểu mẫu được cập nhật.</p></section>";
   }
 
   AS.modules["gop-y"] = { title: "Góp ý", render: render };

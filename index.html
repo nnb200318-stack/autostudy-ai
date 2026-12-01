@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/tokens.css?v=4">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/tokens.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
@@ -33,6 +33,7 @@
     </a>
     <nav aria-label="Điều hướng chính" style="display:contents">
       <ul class="nav-links" id="nav-links">
+        <li><a href="app.html#tong-quan">Mở ứng dụng</a></li>
         <li><a href="#top">Tổng quan</a></li>
         <li><a href="#he-thong">Hệ thống</a></li>
         <li><a href="#quy-trinh">Quy trình</a></li>
@@ -154,7 +155,7 @@
         <article class="product product--core reveal">
           <div class="product-head">
             <span class="product-icon"><i data-lucide="bot"></i></span>
-            <div><p class="kicker">Sản phẩm 2 · Custom GPT</p><h3>Gia sư AI</h3></div>
+            <div><p class="kicker">Sản phẩm 2 · Gia sư trên ChatGPT</p><h3>Gia sư AI</h3></div>
           </div>
           <p class="official">“AutoStudy AI – Gia sư học tập thông minh”</p>
           <p>Lập kế hoạch, giải thích kiến thức, tạo câu hỏi ôn tập, hỏi theo kiểu Socratic và đánh giá tiến độ dựa trên dữ liệu bạn cung cấp.</p>
@@ -406,10 +407,11 @@
             </svg>
             <div>
               <h3>AutoStudy AI – Gia sư học tập thông minh</h3>
-              <p>Custom GPT cho sinh viên năm nhất, định hướng ngành Công nghệ kỹ thuật ô tô</p>
+              <p><span id="tutor-kind">ChatGPT kèm bộ hướng dẫn AutoStudy AI</span> · dành cho sinh viên năm nhất ngành Công nghệ kỹ thuật ô tô</p>
             </div>
           </div>
-          <p class="greeting">“Chào bạn! Hãy cho mình biết các môn đang học, thời khóa biểu và thời gian rảnh mỗi ngày, mình sẽ cùng bạn lập kế hoạch học tập phù hợp.”<small>Lời chào gợi ý trong phần Instructions của GPT, không phải câu trả lời thật của AI.</small></p>
+          <div class="btn-row"><a class="btn btn--accent" data-gpt-link data-gpt-primary href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a></div>
+          <p class="greeting">“Chào bạn! Hãy cho mình biết các môn đang học, thời khóa biểu và thời gian rảnh mỗi ngày, mình sẽ cùng bạn lập kế hoạch học tập phù hợp.”<small>Lời chào minh họa, không phải câu trả lời thật của AI.</small></p>
           <ul class="functions">
             <li><i data-lucide="calendar-days"></i><div><b>Lập kế hoạch cá nhân</b><span>Bảng theo ngày, tuần, tháng; không trùng giờ</span></div></li>
             <li><i data-lucide="timer"></i><div><b>Quản lý thời gian</b><span>Pomodoro, ưu tiên, chống trì hoãn</span></div></li>
@@ -419,15 +421,15 @@
             <li><i data-lucide="gauge"></i><div><b>Theo dõi tiến độ</b><span>Chỉ đánh giá từ dữ liệu bạn cung cấp</span></div></li>
           </ul>
           <div class="btn-row">
-            <a class="btn btn--accent" data-gpt-link data-gpt-primary href="#gia-su-ai"><i data-lucide="bot"></i><span>Trò chuyện với Gia sư AI</span></a>
-            <button class="btn btn--secondary" type="button" id="copy-plan-prompt"><i data-lucide="copy"></i>Sao chép prompt lập kế hoạch</button>
+            
+            <button class="chip" type="button" id="copy-plan-prompt"><i data-lucide="copy"></i>Sao chép prompt lập kế hoạch</button>
           </div>
-          <p class="config-note config-note--info" id="gpt-config-note" hidden><i data-lucide="info"></i><span>Gia sư AI chưa có đường dẫn. Sau khi xuất bản Custom GPT, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code>. Trong lúc chờ, bạn có thể sao chép prompt rồi dán vào <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>.</span></p>
+          <p class="config-note config-note--info" id="gpt-config-note"><i data-lucide="info"></i><span>Mở ChatGPT trong tab mới, cần đăng nhập tài khoản ChatGPT của bạn.</span></p>
         </div>
 
         <div class="starters reveal">
           <h3>Câu hỏi gợi ý</h3>
-          <p>Bấm một câu để mở Gia sư AI với câu hỏi đó. Đây cũng là 8 Conversation Starters của GPT.</p>
+          <p>Bấm một câu để mở Gia sư AI với câu hỏi đó. Đây là 8 câu hỏi gợi ý cho gia sư.</p>
           <div class="chips" id="starters">
             <button class="chip" type="button">Hãy lập kế hoạch học tập cho tôi trong tuần này.<i data-lucide="external-link"></i></button>
             <button class="chip" type="button">Hướng dẫn tôi quản lý thời gian học tập hiệu quả.<i data-lucide="external-link"></i></button>
@@ -473,8 +475,8 @@
           </ul>
         </div>
         <div class="status-col reveal">
-          <h3><i data-lucide="wrench"></i>Cần đường dẫn thật</h3>
-          <p>Điền trong <code class="mono">js/config.js</code> sau khi tạo xong.</p>
+          <h3><i data-lucide="wrench"></i>Kết nối dịch vụ</h3>
+          <p>Các dịch vụ chưa kết nối sẽ được ghi rõ.</p>
           <ul class="status-list" id="config-status-list"></ul>
         </div>
       </div>
@@ -535,7 +537,7 @@
         </dl>
         <div class="about-side reveal">
           <h3>Công nghệ sử dụng</h3>
-          <p>HTML, CSS, JavaScript; LocalStorage để lưu dữ liệu; Chart.js cho biểu đồ; Lucide Icons; GitHub Pages để triển khai; Google Forms và Google Sheets cho góp ý; Custom GPT trên ChatGPT cho Gia sư AI.</p>
+          <p>HTML, CSS, JavaScript; LocalStorage để lưu dữ liệu; Chart.js cho biểu đồ; Lucide Icons; GitHub Pages để triển khai; Google Forms và Google Sheets cho góp ý; ChatGPT cho Gia sư AI; Custom GPT chưa được xuất bản.</p>
           <h3 style="margin-top:var(--s-5)">Hạn chế</h3>
           <p>Dữ liệu không đồng bộ giữa các thiết bị. Gia sư AI cần tài khoản ChatGPT và chạy ngoài website. Nội dung kiến thức là chủ đề đề xuất, cần cập nhật khi có đề cương chính thức.</p>
           <p class="disclaimer">Website là sản phẩm học tập của sinh viên, không phải hệ thống chính thức của Đại học Bà Rịa – Vũng Tàu.</p>
@@ -589,8 +591,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
-<script src="js/config.js?v=4"></script>
-<script src="js/tutor.js?v=4"></script>
-<script src="js/landing.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/tutor.js?v=5"></script>
+<script src="js/landing.js?v=5"></script>
 </body>
 </html>

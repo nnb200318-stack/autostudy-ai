@@ -151,10 +151,9 @@
     a.setAttribute("aria-label", "Trò chuyện với Gia sư AI (mở ChatGPT trong tab mới)");
   });
   var note = $("#gpt-config-note");
-  if (!gptReady) {
-    note.hidden = false;
-    note.querySelector("span").innerHTML = "Nút này mở <strong>ChatGPT</strong> trong tab mới, kèm sẵn bộ hướng dẫn gia sư: ChatGPT sẽ chào bạn và giới thiệu cách dùng. Bạn cần đăng nhập ChatGPT bằng tài khoản của mình. Khi Custom GPT “AutoStudy AI – Gia sư học tập thông minh” được xuất bản, dán đường dẫn vào <code>gptUrl</code> trong <code>js/config.js</code> để nút mở thẳng GPT đó.";
-  } else note.hidden = true;
+  note.hidden = false;
+  note.querySelector("span").textContent = "Mở ChatGPT trong tab mới, cần đăng nhập tài khoản ChatGPT của bạn.";
+  var kind = $("#tutor-kind"); if (kind && gptReady) kind.textContent = "Custom GPT AutoStudy AI";
 
   // student info
   var student = CFG.student || {};
