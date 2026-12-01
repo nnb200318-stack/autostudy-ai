@@ -105,7 +105,8 @@
     ["lessons", "Kiến thức môn học"],
     ["resources", "Kho tài liệu"],
     ["research", "Công cụ nghiên cứu"],
-    ["about", "Giới thiệu đề tài"]
+    ["about", "Giới thiệu đề tài"],
+    ["feedback", "Góp ý trực tiếp (lưu trên thiết bị)"]
   ];
   function badge(kind, text, icon) {
     return '<span class="badge badge--' + kind + '"><i data-lucide="' + icon + '"></i>' + text + "</span>";
@@ -130,7 +131,7 @@
   // config status list
   var CONFIG_ITEMS = [
     ["gptUrl", "Đường dẫn Custom GPT"],
-    ["feedbackFormUrl", "Google Form góp ý"],
+    ["feedbackFormUrl", "Google Form (tùy chọn)"],
     ["progressSheetUrl", "Google Sheets tiến độ"]
   ];
   $("#config-status-list").innerHTML = CONFIG_ITEMS.map(function (c) {

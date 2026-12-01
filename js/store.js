@@ -21,7 +21,8 @@
       flashcards: [],
       reviews: [],
       quizHistory: [],
-      progressLog: []
+      progressLog: [],
+      feedback: []
     };
   }
 

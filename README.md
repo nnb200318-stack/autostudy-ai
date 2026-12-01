@@ -20,7 +20,7 @@ Website hỗ trợ sinh viên năm nhất lập kế hoạch và tự học hi�
 | Kiểm tra kiến thức | Hoạt động | 35 câu luyện tập, không phải đề thi chính thức |
 | Tiến độ học tập | Hoạt động | Bảng 11 cột, 6 biểu đồ, kết nối Google Sheets |
 | Gia sư AI | Hoạt động | Mở ChatGPT trong tab mới, kèm sẵn bộ hướng dẫn gia sư |
-| Góp ý | Chờ đường dẫn Google Forms | Nhúng biểu mẫu thật; tạo bằng `tools/tao-form-gop-y.gs` |
+| Góp ý | Biểu mẫu trực tiếp | Lưu LocalStorage, xem/xóa phản hồi, tải CSV; không tự gửi cho nhóm. Google Forms tùy chọn. |
 | Kiến thức môn học | Đã bổ sung mã nguồn | 11 chủ đề đề xuất, 33 câu hỏi; tạo thẻ và lịch ôn |
 | Kho tài liệu | Đã bổ sung mã nguồn | 14 nguồn, 8 nhóm, lọc và tìm kiếm |
 | Công cụ nghiên cứu | Đã bổ sung mã nguồn | 8 công cụ, hướng dẫn 3 bước |
@@ -89,3 +89,7 @@ Sau khi đẩy lên nhánh `main`, kiểm tra trạng thái triển khai GitHub 
 ## Bàn giao và kiểm thử
 
 Xem [tài liệu bàn giao](docs/), [26 ca kiểm thử](docs/06-kiem-thu.md) và [hướng dẫn triển khai](docs/08-trien-khai.md). Chưa có kết quả kiểm thử trình duyệt hoặc khảo sát sinh viên. Nguồn học liệu được mở kiểm tra ngày 01/12/2026; mã HTTP cụ thể chưa được xác nhận. Chưa có đề cương chính thức, Custom GPT, Google Form hay thông tin sinh viên. Các liên kết học liệu nằm trong data/resources.js; liên kết công cụ ở js/config.js. Ảnh chia sẻ SVG dùng tên trường, không dùng logo; một số nền tảng có thể yêu cầu PNG.
+
+### Góp ý trực tiếp
+
+Trang `app.html#gop-y` có 9 mục góp ý, không yêu cầu đăng nhập. Lưu vào `autostudy.v1` trên trình duyệt hiện tại; người dùng có thể tải CSV và gửi cho nhóm thực hiện. Không có máy chủ thu thập tập trung. Không thay đổi `progressSheetUrl`. Không dùng phản hồi mẫu làm số liệu khảo sát.

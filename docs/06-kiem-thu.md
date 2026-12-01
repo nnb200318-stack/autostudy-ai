@@ -16,7 +16,7 @@ Mọi ca dưới đây là kịch bản dự kiến, chưa chạy. Dùng hồ s�
 | T12 | Kiểm tra | Một câu trả lời sai | Hoàn thành bài | Điểm và giải thích đúng đáp án | Chưa thực hiện | Chưa thực hiện | |
 | T13 | Tiến độ | Nhiệm vụ đã hoàn thành | Mở tiến độ | Bảng và biểu đồ từ dữ liệu thật | Chưa thực hiện | Chưa thực hiện | |
 | T14 | Tiến độ | Link Sheets hiện có | Bấm mở Sheets | Mở đúng link, không đổi cấu hình | Chưa thực hiện | Chưa thực hiện | |
-| T15 | Góp ý | Form URL trống | Mở Góp ý | Không có báo gửi giả | Chưa thực hiện | Chưa thực hiện | |
+| T15 | Góp ý | Form URL trống | Điền 9 mục, lưu, tải CSV, tải lại trang | Phản hồi lưu trên thiết bị; không báo gửi tập trung | Chưa thực hiện | Chưa thực hiện | |
 | T16 | Kiến thức | 11 chủ đề | Mở, bấm câu hỏi | Đáp án ẩn rồi hiện | Chưa thực hiện | Chưa thực hiện | |
 | T17 | Kiến thức | Một chủ đề | Bấm thêm lịch ôn | Mục xuất hiện tại Spaced Repetition | Chưa thực hiện | Chưa thực hiện | |
 | T18 | Kho tài liệu | Từ khóa không tồn tại | Nhập tìm kiếm | Trạng thái không tìm thấy | Chưa thực hiện | Chưa thực hiện | |

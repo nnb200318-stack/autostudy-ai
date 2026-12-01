@@ -8,5 +8,5 @@
 7. Tạo hoặc nhập flashcard, tự trả lời trước khi lật.
 8. Thêm lịch Spaced Repetition; luyện Socratic khi chưa hiểu.
 9. Làm kiểm tra, xem tiến độ và điều chỉnh kế hoạch; nhập Sheets nếu muốn, không tự đồng bộ.
-10. Xuất JSON sao lưu; gửi góp ý khi Form được kết nối.
+10. Xuất JSON sao lưu; mở Góp ý, điền và lưu trên thiết bị, tải CSV rồi gửi cho nhóm thực hiện nếu muốn chia sẻ.
 Không nhập thông tin nhạy cảm vào công cụ ngoài. Kết quả AI cần kiểm chứng.
