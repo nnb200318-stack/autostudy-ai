@@ -12,11 +12,28 @@ window.AUTOSTUDY_CONFIG = {
   feedbackFormUrl: "",
   progressSheetUrl: "https://docs.google.com/spreadsheets/d/1x0zDZ9yPDxfY1HaamJbRpcgKrsl1H4mTkiuY0F3l-XA/edit",
 
+  // Liên kết công cụ nghiên cứu đã mở kiểm tra 01/12/2026.
+  researchTools: {
+    "ChatGPT": "https://chatgpt.com/",
+    "ChatPDF": "https://www.chatpdf.com/",
+    "SciSpace": "https://scispace.com/",
+    "Perplexity": "https://www.perplexity.ai/",
+    "Google Scholar": "https://scholar.google.com/",
+    "Google Drive": "https://drive.google.com/",
+    "Google Calendar": "https://workspace.google.com/products/calendar/",
+    "Google Sheets": "https://workspace.google.com/products/sheets/"
+  },
+
   // Đường dẫn tới từng trang chức năng. Để trống = trang đang xây dựng.
   modules: {
     dashboard: "app.html#tong-quan",
     planner: "app.html#ke-hoach",
-    tutor: "",
+    tutor: "app.html#gia-su-ai",
+    lessons: "app.html#kien-thuc",
+    resources: "app.html#kho-tai-lieu",
+    research: "app.html#cong-cu",
+    about: "app.html#gioi-thieu",
+    feedback: "app.html#gop-y",
     pomodoro: "app.html#pomodoro",
     recall: "app.html#active-recall",
     spaced: "app.html#spaced-repetition",

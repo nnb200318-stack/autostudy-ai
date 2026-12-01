@@ -21,7 +21,10 @@ Website hỗ trợ sinh viên năm nhất lập kế hoạch và tự học hi�
 | Tiến độ học tập | Hoạt động | Bảng 11 cột, 6 biểu đồ, kết nối Google Sheets |
 | Gia sư AI | Hoạt động | Mở ChatGPT trong tab mới, kèm sẵn bộ hướng dẫn gia sư |
 | Góp ý | Chờ đường dẫn Google Forms | Nhúng biểu mẫu thật; tạo bằng `tools/tao-form-gop-y.gs` |
-| Kiến thức môn học, Kho tài liệu, Công cụ nghiên cứu, Giới thiệu đề tài | Đang xây dựng | Hiện trang “Đang xây dựng” |
+| Kiến thức môn học | Đã bổ sung mã nguồn | 11 chủ đề đề xuất, 33 câu hỏi; tạo thẻ và lịch ôn |
+| Kho tài liệu | Đã bổ sung mã nguồn | 14 nguồn, 8 nhóm, lọc và tìm kiếm |
+| Công cụ nghiên cứu | Đã bổ sung mã nguồn | 8 công cụ, hướng dẫn 3 bước |
+| Giới thiệu đề tài | Đã bổ sung mã nguồn | Phạm vi, giới hạn, thông tin sinh viên |
 
 Gia sư AI chạy trên ChatGPT. ChatGPT không cho nhúng vào trang web khác, nên các nút Gia sư AI mở ChatGPT trong tab mới với bộ hướng dẫn gia sư điền sẵn qua đường dẫn (`https://chatgpt.com/?q=…`, xem [`js/tutor.js`](js/tutor.js)). Khi Custom GPT được xuất bản, điền `gptUrl` để mở thẳng GPT đó. Website không giả lập câu trả lời của AI và không chứa API Key.
 
@@ -29,11 +32,11 @@ Gia sư AI chạy trên ChatGPT. ChatGPT không cho nhúng vào trang web khác,
 
 - Dữ liệu cá nhân lưu bằng **LocalStorage trên trình duyệt đang dùng**. Không tự đồng bộ giữa các thiết bị; xóa dữ liệu trình duyệt sẽ mất.
 - Sao lưu và khôi phục ở trang Tổng quan (tệp `.json`).
-- Website không có đăng nhập và không gửi dữ liệu đi đâu.
+- Website không có đăng nhập riêng và không tự gửi dữ liệu học tập. Dịch vụ ngoài hoạt động theo chính sách riêng.
 
 ## Cấu hình
 
-Mọi đường dẫn bên ngoài nằm trong [`js/config.js`](js/config.js):
+Các đường dẫn cấu hình sản phẩm và công cụ nghiên cứu nằm trong [`js/config.js`](js/config.js):
 
 | Khóa | Ý nghĩa | Hiện tại |
 |---|---|---|
@@ -51,7 +54,8 @@ index.html          Trang giới thiệu
 app.html            Ứng dụng (điều hướng theo #route)
 css/                tokens.css (màu, chữ), style.css, app.css và CSS từng trang
 js/                 config.js, store.js (dữ liệu), app.js (điều hướng) và JS từng trang
-data/               flashcards.js, questions.js, socratic.js
+data/               flashcards.js, questions.js, socratic.js, lessons.js, resources.js
+ docs/              Bộ tài liệu bàn giao (Markdown)
 templates/          mau-tien-do-hoc-tap.csv
 tools/              tao-form-gop-y.gs (Apps Script tạo biểu mẫu góp ý + bảng câu trả lời)
 assets/icons/       logo.svg
@@ -80,4 +84,8 @@ Hình minh họa ô tô, đồng hồ và logo được vẽ riêng cho đề t�
 
 ## Cập nhật website
 
-Mỗi lần đẩy lên nhánh `main`, GitHub Pages tự triển khai lại sau khoảng 1 phút. Khi sửa CSS hoặc JS, tăng số `?v=` trong `index.html` và `app.html` để trình duyệt của người xem tải bản mới thay vì bản đã lưu tạm.
+Sau khi đẩy lên nhánh `main`, kiểm tra trạng thái triển khai GitHub Pages và mở trang thật. Khi sửa CSS hoặc JS, tăng số `?v=` trong `index.html` và `app.html` để trình duyệt của người xem tải bản mới thay vì bản đã lưu tạm.
+
+## Bàn giao và kiểm thử
+
+Xem [tài liệu bàn giao](docs/), [26 ca kiểm thử](docs/06-kiem-thu.md) và [hướng dẫn triển khai](docs/08-trien-khai.md). Chưa có kết quả kiểm thử trình duyệt hoặc khảo sát sinh viên. Nguồn học liệu được mở kiểm tra ngày 01/12/2026; mã HTTP cụ thể chưa được xác nhận. Chưa có đề cương chính thức, Custom GPT, Google Form hay thông tin sinh viên. Các liên kết học liệu nằm trong data/resources.js; liên kết công cụ ở js/config.js. Ảnh chia sẻ SVG dùng tên trường, không dùng logo; một số nền tảng có thể yêu cầu PNG.

@@ -14,8 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/tokens.css?v=6">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <meta property="og:title" content="AutoStudy AI – Trợ lý học tập sinh viên năm nhất">
+  <meta property="og:description" content="Lập kế hoạch, tự ôn tập và theo dõi tiến độ học tập dành cho sinh viên năm nhất ngành Công nghệ kỹ thuật ô tô.">
+  <meta property="og:image" content="https://nnb200318-stack.github.io/autostudy-ai/assets/share.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.svg">
 </head>
 <body>
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
@@ -136,7 +142,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Kiến trúc hệ thống</p>
         <h2 id="sys-title">Ba sản phẩm, một hệ thống học tập</h2>
-        <p>Project quản lý môn học, Custom GPT gia sư và website dùng chung mục tiêu, chung bộ tài liệu mẫu và chuyển dữ liệu qua lại cho nhau.</p>
+        <p>Website và ChatGPT kèm bộ hướng dẫn gia sư dùng chung mục tiêu học tập. Project và Custom GPT là sản phẩm dự kiến, trao đổi dữ liệu thủ công khi được thiết lập.</p>
       </div>
       <div class="products">
         <article class="product reveal">
@@ -480,7 +486,7 @@
           <ul class="status-list" id="config-status-list"></ul>
         </div>
       </div>
-      <p class="data-note reveal"><i data-lucide="hard-drive"></i><span><strong>Dữ liệu của bạn ở đâu?</strong> Kế hoạch, phiên Pomodoro, flashcard và điểm kiểm tra lưu bằng LocalStorage trên trình duyệt bạn đang dùng. Dữ liệu không tự đồng bộ giữa máy tính và điện thoại, và sẽ mất nếu xóa dữ liệu trình duyệt. Hãy xuất tệp sao lưu định kỳ. Website không thu thập thông tin cá nhân.</span></p>
+      <p class="data-note reveal"><i data-lucide="hard-drive"></i><span><strong>Dữ liệu của bạn ở đâu?</strong> Kế hoạch, phiên Pomodoro, flashcard và điểm kiểm tra lưu bằng LocalStorage trên trình duyệt bạn đang dùng. Dữ liệu không tự đồng bộ giữa máy tính và điện thoại, và sẽ mất nếu xóa dữ liệu trình duyệt. Hãy xuất tệp sao lưu định kỳ. Website không tự gửi dữ liệu học tập; khi mở dịch vụ ngoài, bạn chủ động chọn nội dung chia sẻ.</span></p>
     </div>
   </section>
 
@@ -528,7 +534,7 @@
           <div><dt>Trường</dt><dd>Đại học Bà Rịa – Vũng Tàu (BVU)</dd></div>
           <div><dt>Môn học</dt><dd>Công nghệ số</dd></div>
           <div><dt>Ngành</dt><dd>Công nghệ kỹ thuật ô tô</dd></div>
-          <div><dt>Sản phẩm</dt><dd>AutoStudy AI: ChatGPT Project, Custom GPT, website</dd></div>
+          <div><dt>Sản phẩm</dt><dd>Website AutoStudy AI và ChatGPT kèm hướng dẫn; Project và Custom GPT dự kiến</dd></div>
           <div><dt>Đối tượng</dt><dd>Sinh viên năm nhất, đặc biệt ngành Công nghệ kỹ thuật ô tô</dd></div>
           <div><dt>Sinh viên thực hiện</dt><dd data-student="name"></dd></div>
           <div><dt>MSSV</dt><dd data-student="id"></dd></div>
@@ -537,7 +543,7 @@
         </dl>
         <div class="about-side reveal">
           <h3>Công nghệ sử dụng</h3>
-          <p>HTML, CSS, JavaScript; LocalStorage để lưu dữ liệu; Chart.js cho biểu đồ; Lucide Icons; GitHub Pages để triển khai; Google Forms và Google Sheets cho góp ý; ChatGPT cho Gia sư AI; Custom GPT chưa được xuất bản.</p>
+          <p>HTML, CSS, JavaScript; LocalStorage để lưu dữ liệu; Chart.js cho biểu đồ; Lucide Icons; GitHub Pages để triển khai; Google Sheets theo dõi tiến độ; Google Forms chưa kết nối; ChatGPT cho Gia sư AI.</p>
           <h3 style="margin-top:var(--s-5)">Hạn chế</h3>
           <p>Dữ liệu không đồng bộ giữa các thiết bị. Gia sư AI cần tài khoản ChatGPT và chạy ngoài website. Nội dung kiến thức là chủ đề đề xuất, cần cập nhật khi có đề cương chính thức.</p>
           <p class="disclaimer">Website là sản phẩm học tập của sinh viên, không phải hệ thống chính thức của Đại học Bà Rịa – Vũng Tàu.</p>
@@ -591,8 +597,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/lucide@0.454.0/dist/umd/lucide.min.js"></script>
-<script src="js/config.js?v=6"></script>
-<script src="js/tutor.js?v=6"></script>
-<script src="js/landing.js?v=6"></script>
+<script src="js/config.js?v=7"></script>
+<script src="js/tutor.js?v=7"></script>
+<script src="js/landing.js?v=7"></script>
 </body>
 </html>

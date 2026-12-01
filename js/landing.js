@@ -100,7 +100,12 @@
     ["spaced", "Spaced Repetition"],
     ["socratic", "Socratic"],
     ["quiz", "Kiểm tra kiến thức"],
-    ["progress", "Tiến độ học tập"]
+    ["progress", "Tiến độ học tập"],
+    ["tutor", "Gia sư trên ChatGPT"],
+    ["lessons", "Kiến thức môn học"],
+    ["resources", "Kho tài liệu"],
+    ["research", "Công cụ nghiên cứu"],
+    ["about", "Giới thiệu đề tài"]
   ];
   function badge(kind, text, icon) {
     return '<span class="badge badge--' + kind + '"><i data-lucide="' + icon + '"></i>' + text + "</span>";
