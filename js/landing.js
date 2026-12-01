@@ -165,7 +165,14 @@
   var student = CFG.student || {};
   $all("[data-student]").forEach(function (dd) {
     var v = student[dd.getAttribute("data-student")];
-    if (typeof v === "string" && v.trim()) { dd.textContent = v.trim(); }
+    if (Array.isArray(v) && v.length) {
+      dd.textContent = "";
+      v.forEach(function (m) {
+        var line = document.createElement("div");
+        line.textContent = m.name + " – " + m.id;
+        dd.appendChild(line);
+      });
+    } else if (typeof v === "string" && v.trim()) { dd.textContent = v.trim(); }
     else { dd.innerHTML = '<span class="empty">Chưa cập nhật</span>'; }
   });
 

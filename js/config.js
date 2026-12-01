@@ -44,9 +44,15 @@ window.AUTOSTUDY_CONFIG = {
 
   // Thông tin sinh viên thực hiện — điền khi có
   student: {
-    name: "",
-    id: "",
+    name: "Trần Phước Sang; Phan Xuân Tài; Nguyễn Thiện Nhân",
+    id: "26030445; 26030371; 26030030",
+    members: [
+      { name: "Trần Phước Sang", id: "26030445" },
+      { name: "Phan Xuân Tài", id: "26030371" },
+      { name: "Nguyễn Thiện Nhân", id: "26030030" }
+    ],
+    major: "Công nghệ kỹ thuật ô tô",
     className: "",
-    advisor: ""
+    advisor: "Nguyễn Thị Hà"
   }
 };
